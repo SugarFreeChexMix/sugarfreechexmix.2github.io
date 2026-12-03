@@ -1856,6 +1856,42 @@ h1.ch-title { font-size: 1.6rem; }
 .ch-msg { min-height: 20px; font-size: 0.85rem; font-weight: 700; color: var(--sub); text-align: center; }
 .ch-msg.good { color: var(--correct); }
 .ch-msg.bad { color: var(--warn); }
+/* ---------- Trends ---------- */
+h1.tr-h1 { font-size: 1.6rem; }
+.hub-art-tr svg { width: 96px; height: 56px; display: block; }
+.tr-main { width: 100%; max-width: 520px; margin: 0 auto; padding: 6px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-y: auto; height: calc(100vh - 51px - var(--dock)); }
+.tr-q { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; font-weight: 700; text-align: center; line-height: 1.2; padding-top: 6px; }
+.tr-what { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.tr-wrap { width: 100%; border-radius: 12px; background: rgba(128, 128, 128, 0.08); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.2); padding: 4px; }
+.tr-svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tr-svg text { font: 600 9px system-ui, sans-serif; fill: var(--muted); }
+.tr-svg .grid { stroke: rgba(128, 128, 128, 0.25); stroke-width: 0.6; }
+.tr-svg .zone { fill: rgba(128, 128, 128, 0.12); cursor: crosshair; }
+.tr-svg .zone-hint { fill: var(--sub); font-size: 10px; opacity: 0.8; pointer-events: none; transition: opacity 0.3s; }
+.tr-svg .line { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tr-svg .seen { stroke: var(--text); }
+.tr-svg .you { stroke: #4aa8ff; stroke-width: 3; }
+.tr-svg .real { stroke: var(--correct); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tr-svg .real.go { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease-in-out; }
+.tr-svg .crowd { stroke: var(--sub); stroke-width: 1.6; opacity: 0; transition: opacity 0.6s; }
+.tr-svg .crowd.go { opacity: 0.22; }
+.tr-svg .avg { stroke: #ffb020; stroke-width: 2.4; stroke-dasharray: 5 4; opacity: 0; transition: opacity 0.6s; }
+.tr-svg .avg.go { opacity: 1; }
+.tr-svg .dot { fill: var(--text); }
+.tr-msg { min-height: 20px; font-size: 0.85rem; font-weight: 700; color: var(--sub); text-align: center; }
+.tr-tools { display: flex; align-items: center; gap: 12px; }
+.tr-tools .btn { min-width: 140px; }
+.tr-tools .btn:disabled { opacity: 0.4; cursor: default; }
+.tr-result { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: rise 0.4s ease-out; }
+.tr-acc { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.tr-acc.bad { color: var(--warn); }
+.tr-verdict { font-size: 0.9rem; font-weight: 700; color: var(--sub); text-align: center; }
+.tr-legend { display: flex; gap: 14px; font-size: 0.72rem; font-weight: 700; color: var(--sub); flex-wrap: wrap; justify-content: center; }
+.tr-legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.k-real { background: var(--correct); } .k-you { background: #4aa8ff; } .k-crowd { background: var(--sub); opacity: 0.45; } .k-avg { background: #ffb020; }
+.tr-crowd { font-size: 0.78rem; color: var(--muted); text-align: center; min-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .tr-svg .real.go, .tr-svg .crowd, .tr-svg .avg { transition: none; } }
+.tr-result .btn { min-width: 170px; padding: 12px 22px; margin-top: 4px; }
 /* ---------- events, ribbons and belts ---------- */
 .tn-ic { --c: #e6b422; display: inline-flex; flex: none; color: var(--c); filter: drop-shadow(0 0 5px var(--c)); animation: tnglow 2.4s ease-in-out infinite; }
 .tn-ic svg { width: 20px; height: 20px; fill: currentColor; }
@@ -2284,6 +2320,32 @@ h1.ed-title { font-size: 1.7rem; }
   body.lb-shut .lb-tab { left: 0; }
   body.lb-shut .lb-tab svg { transform: rotate(180deg); }
 }
+
+/* leaderboard v2 */
+.lb-title { font-size: 1.6rem; }
+.lb-sub { display: inline-block; position: relative; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 99px; background: rgba(128, 128, 128, 0.14); font-size: 0.7rem; }
+.lb-pod { list-style: none; margin: 4px 0 12px; padding: 0; display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; }
+.lb-pod li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px 10px; border-radius: 14px; cursor: pointer; overflow: hidden; text-align: center; min-width: 0; animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transition: transform 0.15s ease, filter 0.15s ease; }
+.lb-pod li:hover { transform: translateY(-3px); filter: brightness(1.08); }
+.lb-pod li.p1 { padding-top: 18px; padding-bottom: 16px; background: linear-gradient(160deg, #fff3a8, #e6b422 55%, #a87a00); color: #2b1f00; box-shadow: 0 0 18px rgba(230, 180, 34, 0.5); }
+.lb-pod li.p2 { background: linear-gradient(160deg, #fff, #c4ccd4 55%, #7d8791); color: #1b2229; }
+.lb-pod li.p3 { background: linear-gradient(160deg, #f6c79a, #cd7f32 55%, #8a4e17); color: #2a1405; }
+.lb-pod li.lose { background: var(--lose); color: #fff; }
+.lb-pod li.me { box-shadow: inset 0 0 0 2px #fff, 0 0 14px rgba(255, 255, 255, 0.35); }
+.lb-pod .medal svg { width: 20px; height: 24px; }
+.lb-pod .lb-av { width: 44px; height: 44px; font-size: 1.2rem; }
+.lb-pod li.p1 .lb-av { width: 56px; height: 56px; font-size: 1.5rem; }
+.lb-pod .nm-t { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 0.85rem; }
+.lb-pod .sc { font-size: 0.75rem; font-weight: 700; opacity: 0.85; }
+.lb-av { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; line-height: 1; background: var(--av, #6a6a6c); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55); overflow: hidden; }
+.lb-list li { border-radius: 12px; margin-bottom: 6px; padding: 7px 12px 7px 10px; }
+.lb-list li.me { box-shadow: inset 0 0 0 2px #fff, 0 0 12px rgba(255, 255, 255, 0.2); }
+.lb-list .rk { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(0, 0, 0, 0.22); font-size: 0.75rem; color: #fff !important; }
+@media (prefers-reduced-motion: reduce) { .lb-pod li { animation: none; } }
+.lb-list li.idle, .lb-list li.idle:nth-child(odd) { background: #6b6b70; color: #e8e8ea; opacity: 0.8; }
+.lb-list li.idle .sc { color: rgba(255, 255, 255, 0.7); font-weight: 600; }
+.lb-list li.idle .lb-av { filter: grayscale(1); }
+.lb-list li.idle.me { opacity: 1; }
 /* ---------- login, profiles ---------- */
 .name-tabs { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border-radius: 10px; background: var(--border); }
 .name-tabs button { flex: 1; height: 34px; border: 0; border-radius: 7px; background: none; color: var(--sub); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
@@ -3048,6 +3110,14 @@ h1.hub-title { letter-spacing: 0.01em; }
         <div class="hub-name">Chess Puzzles</div>
         <div class="hub-desc">Find the winning move. Checkmate in a few moves, or win material.</div>
         <div class="hub-chip" id="chipCh">New</div>
+      </button>
+      <button class="hub-card" data-app="trends">
+        <div class="hub-art">
+          <div class="hub-art-tr"><svg viewBox="0 0 96 54" aria-hidden="true"><rect x="50" y="4" width="42" height="46" rx="3" fill="var(--filled)" opacity=".35"/><path d="M4 44L16 36 26 40 38 22 50 28" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 28L62 14 72 20 84 8" fill="none" stroke="var(--correct)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/><circle cx="50" cy="28" r="3.4" fill="var(--text)"/></svg></div>
+        </div>
+        <div class="hub-name">Trends</div>
+        <div class="hub-desc">See half a graph. Draw the rest, then see how close you were.</div>
+        <div class="hub-chip" id="chipTr">New</div>
       </button>
       <button class="hub-card" data-app="geo">
         <div class="hub-art">
@@ -3957,10 +4027,76 @@ h1.hub-title { letter-spacing: 0.01em; }
       <li>"Mate in 2" means you checkmate on your second move. The other side answers in between.</li>
       <li>"Winning move" puzzles have one move that wins a lot of material.</li>
       <li>A wrong move ends the level, so think first. There are no retries.</li>
-      <li>Your time is your score. A hint shows which piece to move and adds 30 seconds.</li>
+      <li>Your time is your score and it starts when the level opens. A hint shows which piece to move and adds 30 seconds.</li>
     </ul>
     <hr>
     <p class="note">Pawns that reach the end become queens.</p>
+  </div>
+</div>
+<!-- trends -->
+<div class="app" id="trApp">
+  <header>
+    <div class="hl">
+      <button class="icon-btn" id="trHelpBtn" aria-label="How to play">
+        <svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+      </button>
+    </div>
+    <h1 class="tr-h1">Trends<span class="inf">&#8734;</span></h1>
+    <div class="hr">
+      <button class="icon-btn" id="trStatsBtn" aria-label="Statistics">
+        <svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="tr-main">
+    <div class="tr-q" id="trQ"></div>
+    <div class="tr-what" id="trWhat"></div>
+    <div class="tr-wrap">
+      <svg class="tr-svg" id="trSvg" viewBox="0 0 340 250" aria-label="Graph"></svg>
+    </div>
+    <div class="tr-msg" id="trMsg" aria-live="polite"></div>
+    <div class="tr-tools" id="trTools">
+      <button class="sd-tool" id="trClear"><span>Clear</span></button>
+      <button class="btn btn-main" id="trSubmit" disabled>Lock it in</button>
+    </div>
+    <div class="tr-result hidden" id="trResult">
+      <div class="tr-acc" id="trAcc"></div>
+      <div class="tr-verdict" id="trVerdict"></div>
+      <div class="tr-legend">
+        <span><i class="k-real"></i>Real</span><span><i class="k-you"></i>You</span><span><i class="k-crowd"></i>Everyone</span><span><i class="k-avg"></i>Average</span>
+      </div>
+      <div class="tr-crowd" id="trCrowd"></div>
+      <button class="btn btn-main" id="trNext">Next level</button>
+    </div>
+  </main>
+</div>
+
+<!-- trends stats -->
+<div class="modal" id="trStatsModal" aria-hidden="true">
+  <div class="card">
+    <button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2>Statistics</h2>
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="trPlayed">0</div><div class="lbl">Played</div></div>
+      <div class="stat"><div class="num" id="trBest">-</div><div class="lbl">Best</div></div>
+      <div class="stat"><div class="num" id="trAvg">-</div><div class="lbl">Average</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- trends help -->
+<div class="modal" id="trHelpModal" aria-hidden="true">
+  <div class="card help">
+    <button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2 class="big">How To Play</h2>
+    <p>You see the first half of a graph. Draw what you think happens next.</p>
+    <ul>
+      <li>Press on the shaded part and drag to the right edge. You can clear it and draw again before you lock it in.</li>
+      <li>Then you see the real answer and every other player's guess in a fainter color.</li>
+      <li>The closer your line, the higher your accuracy. Below 50% and the level is lost. There are no retries.</li>
+    </ul>
+    <hr>
+    <p class="note">The numbers are rounded, so treat them as close, not exact.</p>
   </div>
 </div>
 <!-- events (tournaments) -->
@@ -6216,9 +6352,9 @@ let activeApp = 'hub';
 let wordleEntered = false;
 let connEntered = false;
 
-const APP_IDS = { hub: 'hub', wordle: 'wordleApp', conn: 'connApp', sudoku: 'sdApp', mini: 'mcApp', anagrams: 'anApp', bee: 'beeApp', unwordle: 'uwApp', hangman: 'hmApp', geo: 'geoApp', wordsearch: 'wsApp', flags: 'flApp', chess: 'chApp', editor: 'edApp' };
+const APP_IDS = { hub: 'hub', wordle: 'wordleApp', conn: 'connApp', sudoku: 'sdApp', mini: 'mcApp', anagrams: 'anApp', bee: 'beeApp', unwordle: 'uwApp', hangman: 'hmApp', geo: 'geoApp', wordsearch: 'wsApp', flags: 'flApp', chess: 'chApp', trends: 'trApp', editor: 'edApp' };
 
-const HUB_NAMES = { wordle: 'Wordle', conn: 'Connections', sudoku: 'Sudoku', mini: 'Mini Crossword', anagrams: 'Anagrams', bee: 'Spelling Bee', unwordle: 'Unwordle', hangman: 'Hangman', geo: 'Countries', wordsearch: 'Word Search', flags: 'Flags', chess: 'Chess Puzzles' };
+const HUB_NAMES = { wordle: 'Wordle', conn: 'Connections', sudoku: 'Sudoku', mini: 'Mini Crossword', anagrams: 'Anagrams', bee: 'Spelling Bee', unwordle: 'Unwordle', hangman: 'Hangman', geo: 'Countries', wordsearch: 'Word Search', flags: 'Flags', chess: 'Chess Puzzles', trends: 'Trends' };
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 // counts how many days in a row any game was opened
@@ -6259,6 +6395,7 @@ function renderHub() {
   $('#chipWs').textContent = wsStats.solved ? 'Solved ' + wsStats.solved : 'New';
   $('#chipGeo').textContent = geoStats.played ? 'Played ' + geoStats.played : 'New';
   $('#chipCh').textContent = chStats.solved ? 'Solved ' + chStats.solved : 'New';
+  $('#chipTr').textContent = trStats.played ? 'Played ' + trStats.played : 'New';
   $('#chipHm').textContent = hmStats.solved ? 'Solved ' + hmStats.solved : 'New';
   $('#chipUw').textContent = uwStats.solved ? 'Solved ' + uwStats.solved : 'New';
   $('#chipBee').textContent = beeStats.genius ? 'Genius ' + beeStats.genius : 'New';
@@ -6340,6 +6477,7 @@ function showApp(name) {
   if (name === 'wordsearch') enterWordSearch();
   if (name === 'flags') enterFlags();
   if (name === 'chess') enterChess();
+  if (name === 'trends') enterTrends();
   if (name === 'editor') enterEditor();
 }
 
@@ -11619,6 +11757,7 @@ async function chNewRound() {
   const main = $('.ch-main');
   if (!reduceMotion) await main.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished;
   ch = chFresh();
+  ch.t0 = Date.now();
   chSel = null;
   chHintSq = null;
   chPaintAll();
@@ -11628,7 +11767,9 @@ async function chNewRound() {
   chBusy = false;
 }
 
+// the clock runs from the moment the level is on screen
 function enterChess() {
+  if (ch.status === 'playing' && !ch.t0) { ch.t0 = Date.now(); chSave(); }
   if (chEntered) return;
   chEntered = true;
   if (!store.get('ch-seen-help', false)) {
@@ -11650,6 +11791,354 @@ function initChess() {
   $('#chStatsBtn').addEventListener('click', chOpenStats);
   $('#chHelpBtn').addEventListener('click', () => openModal(chHelpModal));
   $('#chAgain').addEventListener('click', chNewRound);
+}
+/* =====================================================================
+   Trend graphs: the numbers are rounded by hand, close to the real shape
+   T(title, what the line measures, first year, numbers, how many show, axis low, axis high, prefix, suffix, decimals)
+   ===================================================================== */
+
+const T = (title, what, start, nums, show, lo, hi, pre = '', suf = '', dec = 0) => ({ title, what, start, v: nums.split(' ').map(Number), show, lo, hi, pre, suf, dec });
+const TS = (title, start, nums, show) => T(title, 'Search interest, 0 to 100', start, nums, show, 0, 100);
+
+const TR_DATA = [
+  TS('Google searches for "MySpace"', 2004, '5 30 80 100 70 30 12 6 4 3 2 2 2 2 2 1 1 1 1 1', 10),
+  TS('Google searches for "Facebook"', 2004, '0 5 10 25 45 70 85 95 100 95 90 85 80 75 70 65 60 55 50 45', 10),
+  TS('Google searches for "iPhone"', 2004, '0 0 2 30 55 55 65 85 95 90 100 95 90 90 80 75 70 70 65 65', 10),
+  TS('Google searches for "Pokemon Go"', 2010, '0 0 0 0 0 0 100 25 18 15 12 12 10 8', 8),
+  TS('Google searches for "Minecraft"', 2009, '1 3 15 35 50 60 65 80 85 75 70 85 80 70 65', 8),
+  TS('Google searches for "Fortnite"', 2015, '0 0 10 100 70 35 28 24 20', 4),
+  TS('Google searches for "Zoom"', 2015, '3 3 4 5 8 100 40 25 20', 5),
+  TS('Google searches for "TikTok"', 2016, '1 2 12 30 80 90 100 80', 4),
+  TS('Google searches for "Harry Potter"', 2004, '30 45 40 100 55 55 60 75 30 25 22 22 35 25 25 25 28 30 25 22', 10),
+  TS('Google searches for "Game of Thrones"', 2010, '5 25 35 50 65 75 80 90 70 100 35 25 35 25', 7),
+  TS('Google searches for "Bitcoin"', 2011, '3 3 14 11 8 13 64 48 32 40 100 48 40', 7),
+  TS('Google searches for "Avengers"', 2008, '2 2 3 5 40 15 15 35 15 12 60 100 30 25 28 20', 9),
+  TS('Google searches for "Tinder"', 2012, '5 25 70 85 100 95 85 70 65 55 45 40', 6),
+  TS('Google searches for "Snapchat"', 2012, '2 10 30 55 90 100 80 60 55 48 42 38', 6),
+  TS('Google searches for "Netflix"', 2004, '5 6 7 8 10 12 15 22 25 30 38 50 60 70 80 85 100 90 85 85', 11),
+  TS('Google searches for "Uber"', 2010, '0 3 6 12 25 45 65 80 95 100 55 70 75 80', 7),
+  TS('Google searches for "Instagram"', 2010, '0 3 12 25 38 50 62 75 88 100 98 95 92 90', 7),
+  TS('Google searches for "Sudoku"', 2004, '25 100 75 55 45 40 35 32 30 28 27 26 25 25 24 24 30 25 24 23', 10),
+  TS('Google searches for "sourdough"', 2014, '20 22 24 26 30 35 100 70 55 50', 6),
+  TS('Google searches for "hand sanitizer"', 2004, '10 10 11 12 14 40 16 14 13 13 14 14 14 15 15 16 100 28 16 13', 16),
+  TS('Google searches for "shrimp"', 2004, '75 74 72 70 70 68 68 70 70 72 72 74 76 78 80 82 86 90 92 100', 10),
+  TS('Google searches for "Taylor Swift"', 2004, '2 4 10 15 30 50 40 35 40 45 60 60 55 55 55 60 65 70 80 100', 10),
+  TS('Google searches for "Barbie"', 2004, '40 38 36 34 33 32 31 31 30 30 30 29 29 30 30 30 29 28 30 100', 16),
+  T('US average gas price', 'Dollars per gallon', 2000, '1.51 1.46 1.36 1.59 1.88 2.30 2.59 2.80 3.27 2.35 2.79 3.52 3.62 3.51 3.37 2.45 2.14 2.42 2.72 2.60 2.17 3.01 3.95 3.52', 12, 0, 5, '$', '', 2),
+  T('Bitcoin price at the end of each year', 'Thousands of dollars', 2013, '0.75 0.32 0.43 0.96 13.8 3.7 7.2 29 46.3 16.5 42.3', 6, 0, 60, '$', 'k', 0),
+  T('US unemployment rate', 'Percent of workers', 2000, '4.0 4.7 5.8 6.0 5.5 5.1 4.6 4.6 5.8 9.3 9.6 8.9 8.1 7.4 6.2 5.3 4.9 4.4 3.9 3.7 8.1 5.4 3.6 3.6', 13, 0, 12, '', '%', 0),
+  T('How much hotter than average the Earth was', 'Degrees C above the 1951-1980 average', 1990, '0.45 0.40 0.22 0.23 0.31 0.45 0.33 0.46 0.61 0.38 0.39 0.53 0.63 0.62 0.53 0.68 0.64 0.66 0.54 0.65 0.72 0.60 0.62 0.65 0.74 0.90 1.01 0.92 0.85 0.98 1.02 0.85 0.89 0.97 1.17', 20, 0, 1.4, '', '°', 1),
+  T('Netflix subscribers', 'Millions of people', 2011, '23.6 29.9 44.4 57.4 70.8 89.1 110.6 139.3 167.1 203.7 221.8 230.7 260.3', 7, 0, 300, '', 'M', 0),
+  T('Tesla cars delivered', 'Thousands of cars', 2012, '3 22 32 51 76 103 245 368 500 936 1313 1809', 6, 0, 2000, '', 'k', 0),
+  T('Spotify monthly listeners', 'Millions of people', 2015, '68 91 140 191 248 345 406 489 602', 5, 0, 700, '', 'M', 0),
+  T('S&P 500 at the end of each year', 'Index points', 2000, '1320 1148 880 1112 1212 1248 1418 1468 903 1115 1257 1257 1426 1848 2059 2044 2239 2674 2507 3231 3756 4766 3840 4770', 12, 0, 5000, '', '', 0),
+  T('US 30-year mortgage rate', 'Percent', 2000, '8.05 6.97 6.54 5.83 5.84 5.87 6.41 6.34 6.03 5.04 4.69 4.45 3.66 3.98 4.17 3.85 3.65 3.99 4.54 3.94 3.11 2.96 5.34 6.81', 14, 0, 9, '', '%', 1),
+  T('Named storms in the Atlantic each year', 'Storms', 2000, '15 15 12 16 15 28 10 15 16 9 19 19 19 14 8 11 15 17 15 18 30 21 14 20', 12, 0, 32, '', '', 0),
+  T('People using the internet', 'Billions of people', 2005, '1.0 1.1 1.3 1.5 1.7 2.0 2.2 2.5 2.7 2.9 3.2 3.4 3.6 3.9 4.1 4.6 4.9 5.3 5.4', 9, 0, 6, '', 'B', 1),
+  T('Average movie ticket price in the US', 'Dollars', 2000, '5.39 5.66 5.81 6.03 6.21 6.41 6.55 6.88 7.18 7.50 7.89 7.93 7.96 8.13 8.17 8.43 8.65 8.97 9.11 9.16 9.16 10.17 10.53', 12, 0, 12, '$', '', 2),
+  T('US box office money for the whole year', 'Billions of dollars', 2000, '7.5 8.4 9.2 9.2 9.4 8.8 9.2 9.6 9.6 10.6 10.6 10.2 10.8 10.9 10.4 11.1 11.4 11.1 11.9 11.4 2.1 4.5 7.4 8.9', 15, 0, 13, '$', 'B', 0),
+  T('Average price of a new car in the US', 'Thousands of dollars', 2010, '29 30 31 32 33 33.5 34 35 36 37 38 41 46 48', 8, 0, 55, '$', 'k', 0),
+  T('Instagram monthly users', 'Billions of people', 2013, '0.15 0.3 0.4 0.6 0.8 1.0 1.1 1.3 1.5 2.0 2.0', 6, 0, 2.5, '', 'B', 1),
+  T('Facebook monthly users', 'Billions of people', 2008, '0.15 0.36 0.61 0.85 1.06 1.23 1.39 1.59 1.86 2.13 2.32 2.5 2.8 2.9 2.96 3.07', 8, 0, 3.5, '', 'B', 1),
+  T('US national debt', 'Trillions of dollars', 2000, '5.7 5.8 6.2 6.8 7.4 7.9 8.5 9.0 10.0 11.9 13.6 14.8 16.1 16.7 17.8 18.2 19.5 20.2 21.5 22.7 27.7 28.4 30.9 33.2', 13, 0, 36, '$', 'T', 0),
+  T('Typical price of a US home', 'Thousands of dollars', 2000, '147 156 167 180 195 220 222 219 198 172 173 166 177 197 208 223 236 248 261 272 300 347 386 389', 13, 100, 420, '$', 'k', 0),
+  T('Solar power built worldwide', 'Gigawatts', 2010, '40 71 100 138 178 229 303 405 510 627 714 843 1053', 7, 0, 1100, '', ' GW', 0),
+  T('Price of oil', 'Dollars per barrel', 2000, '29 25 25 29 38 55 65 73 97 62 80 111 112 109 99 52 44 54 71 64 42 71 101 82', 13, 0, 120, '$', '', 0),
+  T('Price of gold', 'Dollars per ounce', 2000, '279 271 310 364 410 445 604 695 872 973 1225 1572 1669 1411 1266 1160 1250 1257 1269 1393 1770 1799 1801 1943', 13, 0, 2100, '$', '', 0),
+  T('US inflation rate', 'Percent price rise in the year', 2000, '3.4 2.8 1.6 2.3 2.7 3.4 3.2 2.8 3.8 -0.4 1.6 3.2 2.1 1.5 1.6 0.1 1.3 2.1 2.4 1.8 1.2 4.7 8.0 4.1', 14, -2, 10, '', '%', 1),
+  T('Electric cars sold worldwide', 'Millions of cars', 2012, '0.1 0.2 0.3 0.5 0.8 1.2 2.0 2.2 3.1 6.6 10.5 14.2', 6, 0, 16, '', 'M', 1)
+];
+
+const TR_LEVELS = TR_DATA.length;
+/* =====================================================================
+   Trends: draw the second half of a graph
+   ===================================================================== */
+
+const trStatsModal = $('#trStatsModal');
+const trHelpModal = $('#trHelpModal');
+const trSvg = $('#trSvg');
+
+const TR_ORDER = seededShuffle(TR_DATA.map((d, i) => i), mulberry32(6151));
+const TR_W = 340, TR_H = 250, TR_L = 40, TR_R = 12, TR_T = 12, TR_B = 28;
+const TR_PW = TR_W - TR_L - TR_R, TR_PH = TR_H - TR_T - TR_B;
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+let tr = null;
+let trDraw = null;
+let trEntered = false;
+let trCrowds = {};
+let trStats = Object.assign({ played: 0, best: 0, total: 0 }, store.get('tr-stats', {}));
+
+const trItem = () => TR_DATA[TR_ORDER[tr.id]];
+const trFrac = (d, v) => (v - d.lo) / (d.hi - d.lo);
+const trX = (d, i) => TR_L + (i * TR_PW) / (d.v.length - 1);
+const trY = f => TR_T + (1 - f) * TR_PH;
+const trHidden = d => d.v.length - d.show;
+const trNum = (d, v) => d.pre + (d.dec ? v.toFixed(d.dec) : String(Math.round(v))) + d.suf;
+
+const trSvgEl = (name, attrs, text) => {
+  const n = document.createElementNS(SVGNS, name);
+  Object.keys(attrs || {}).forEach(k => n.setAttribute(k, attrs[k]));
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+
+function trFresh() {
+  const id = lvCur('trends') - 1;
+  return { id, pts: Array(trHidden(TR_DATA[TR_ORDER[id]])).fill(null), status: 'playing', acc: 0 };
+}
+
+function trValid(s) {
+  if (!s || !Number.isInteger(s.id) || s.id < 0 || s.id >= TR_LEVELS) return false;
+  if (!['playing', 'won', 'lost'].includes(s.status)) return false;
+  const n = trHidden(TR_DATA[TR_ORDER[s.id]]);
+  if (!Array.isArray(s.pts) || s.pts.length !== n) return false;
+  if (!s.pts.every(p => p === null || (Number.isInteger(p) && p >= 0 && p <= 1000))) return false;
+  if (s.status !== 'playing' && s.pts.some(p => p === null)) return false;
+  return Number.isFinite(s.acc);
+}
+
+const trSave = () => store.set('tr-game', tr);
+
+// how close the drawn line is to the real one: 100 is exact, and a miss of 45% of the axis is 0
+function trAccuracy(d, pts) {
+  let miss = 0;
+  pts.forEach((p, k) => { miss += Math.abs(p / 1000 - trFrac(d, d.v[d.show + k])); });
+  const mae = miss / pts.length;
+  return Math.max(0, 1 - mae / 0.45) * 100;
+}
+
+const trPath = (d, list) => 'M' + list.map(([i, f]) => trX(d, i).toFixed(1) + ' ' + trY(f).toFixed(1)).join('L');
+
+/* ---------- drawing the graph ---------- */
+
+function trPaintGraph() {
+  const d = trItem();
+  const over = tr.status !== 'playing';
+  trSvg.innerHTML = '';
+  for (let g = 0; g <= 4; g++) {
+    const f = g / 4, y = trY(f);
+    trSvg.appendChild(trSvgEl('line', { class: 'grid', x1: TR_L, x2: TR_W - TR_R, y1: y, y2: y }));
+    trSvg.appendChild(trSvgEl('text', { x: TR_L - 5, y: y + 3, 'text-anchor': 'end' }, trNum(d, d.lo + f * (d.hi - d.lo))));
+  }
+  const n = d.v.length;
+  [0, Math.floor((n - 1) / 2), n - 1].forEach((i, k) => {
+    trSvg.appendChild(trSvgEl('text', { x: trX(d, i), y: TR_H - 8, 'text-anchor': k === 0 ? 'start' : k === 2 ? 'end' : 'middle' }, String(d.start + i)));
+  });
+  const zoneX = trX(d, d.show - 1);
+  trSvg.appendChild(trSvgEl('rect', { class: 'zone', x: zoneX, y: TR_T, width: TR_W - TR_R - zoneX, height: TR_PH }));
+  trSvg.appendChild(trSvgEl('path', { class: 'line seen', d: trPath(d, d.v.slice(0, d.show).map((v, i) => [i, trFrac(d, v)])) }));
+  trSvg.appendChild(trSvgEl('circle', { class: 'dot', cx: zoneX, cy: trY(trFrac(d, d.v[d.show - 1])), r: 3.4 }));
+  if (!over) trSvg.appendChild(trSvgEl('text', { class: 'zone-hint', id: 'trHint', x: (zoneX + TR_W - TR_R) / 2, y: TR_T + TR_PH / 2, 'text-anchor': 'middle' }, 'Draw here'));
+  const crowd = trSvgEl('g', { id: 'trCrowdG' });
+  trSvg.appendChild(crowd);
+  if (over) trSvg.appendChild(trSvgEl('path', { class: 'line real', id: 'trReal', pathLength: 1, d: trPath(d, d.v.slice(d.show - 1).map((v, k) => [d.show - 1 + k, trFrac(d, v)])) }));
+  trSvg.appendChild(trSvgEl('path', { class: 'line you', id: 'trYou', d: '' }));
+  trSvg.appendChild(trSvgEl('path', { class: 'line avg', id: 'trAvgLine', d: '' }));
+  trPaintYou();
+}
+
+// the line the player has drawn so far, joined to the last point they can see
+function trPaintYou() {
+  const d = trItem();
+  const list = [[d.show - 1, trFrac(d, d.v[d.show - 1])]];
+  tr.pts.forEach((p, k) => { if (p !== null) list.push([d.show + k, p / 1000]); });
+  $('#trYou').setAttribute('d', list.length > 1 ? trPath(d, list) : '');
+  const done = tr.pts[tr.pts.length - 1] !== null;
+  $('#trSubmit').disabled = !done || tr.status !== 'playing';
+  const hint = $('#trHint');
+  if (hint) hint.style.opacity = list.length > 1 ? '0' : '';
+}
+
+function trPaintAll() {
+  const d = trItem();
+  $('#trQ').textContent = d.title;
+  $('#trWhat').textContent = d.what + ' · ' + d.start + ' to ' + (d.start + d.v.length - 1);
+  const over = tr.status !== 'playing';
+  $('#trTools').classList.toggle('hidden', over);
+  $('#trResult').classList.toggle('hidden', !over);
+  $('#trMsg').textContent = over ? '' : 'Drag across the shaded part to draw the rest';
+  trPaintGraph();
+  if (over) trShowResult(false);
+}
+
+/* ---------- drawing with a finger or mouse ---------- */
+
+const trPoint = e => {
+  const r = trSvg.getBoundingClientRect();
+  const w = r.width || TR_W, h = r.height || TR_H;
+  return { x: ((e.clientX - r.left) / w) * TR_W, y: ((e.clientY - r.top) / h) * TR_H };
+};
+
+function trSetTo(idx, f) {
+  const d = trItem();
+  const k = idx - d.show;
+  const prev = trDraw.last;
+  if (prev === null || k <= prev.k) {
+    tr.pts.fill(null, k + 1);
+    tr.pts[k] = Math.round(f * 1000);
+  } else {
+    for (let j = prev.k + 1; j <= k; j++) tr.pts[j] = Math.round((prev.f + ((f - prev.f) * (j - prev.k)) / (k - prev.k)) * 1000);
+  }
+  trDraw.last = { k, f };
+}
+
+function trSample(e) {
+  const d = trItem();
+  const p = trPoint(e);
+  const idx = Math.min(d.v.length - 1, Math.max(d.show, Math.round(((p.x - TR_L) / TR_PW) * (d.v.length - 1))));
+  const f = Math.min(1, Math.max(0, 1 - (p.y - TR_T) / TR_PH));
+  trSetTo(idx, f);
+  trPaintYou();
+}
+
+function trDown(e) {
+  if (tr.status !== 'playing' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const d = trItem();
+  const p = trPoint(e);
+  if (p.x < trX(d, d.show - 1) - 14) return;
+  try { trSvg.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+  const start = Math.min(d.v.length - 1, Math.max(d.show, Math.round(((p.x - TR_L) / TR_PW) * (d.v.length - 1))));
+  // a new stroke picks up from the last visible point, so there are never gaps
+  trDraw = { last: start > d.show ? { k: -1, f: trFrac(d, d.v[d.show - 1]) } : null };
+  tr.pts.fill(null);
+  trSample(e);
+  play('key');
+}
+
+function trMove(e) { if (trDraw) trSample(e); }
+function trUp() { trDraw = null; }
+
+function trClear() {
+  if (tr.status !== 'playing') return;
+  tr.pts.fill(null);
+  trPaintYou();
+}
+
+/* ---------- locking in and the reveal ---------- */
+
+function trSubmit() {
+  if (tr.status !== 'playing' || tr.pts.some(p => p === null)) return;
+  const d = trItem();
+  tr.acc = Math.round(trAccuracy(d, tr.pts) * 10) / 10;
+  const score = 1000 - Math.round(tr.acc * 10);
+  const win = tr.acc >= 50;
+  tr.status = win ? 'won' : 'lost';
+  trStats.played++;
+  trStats.total += tr.acc;
+  trStats.best = Math.max(trStats.best, tr.acc);
+  store.set('tr-stats', trStats);
+  if (win) lvWon('trends', tr.id + 1, score, { acc: tr.acc }); else lvLost('trends', tr.id + 1, score, { acc: tr.acc });
+  trSave();
+  trSendGuess();
+  $('#trTools').classList.add('hidden');
+  $('#trResult').classList.remove('hidden');
+  $('#trMsg').textContent = '';
+  trPaintGraph();
+  trShowResult(true);
+}
+
+const trVerdict = a => (a >= 90 ? 'Spot on!' : a >= 75 ? 'Very close' : a >= 60 ? 'Pretty good' : a >= 50 ? 'Close enough' : 'Below 50% accuracy. Level lost');
+
+function trShowResult(animate) {
+  $('#trAcc').textContent = tr.acc.toFixed(1) + '%';
+  $('#trAcc').classList.toggle('bad', tr.status === 'lost');
+  $('#trVerdict').textContent = trVerdict(tr.acc);
+  $('#trCrowd').textContent = '';
+  const real = $('#trReal');
+  if (animate && !reduceMotion) requestAnimationFrame(() => requestAnimationFrame(() => real.classList.add('go')));
+  else real.classList.add('go');
+  if (tr.status === 'won') { play('win'); if (tr.acc >= 90 && animate) launchConfetti(); } else if (animate) play('error');
+  trLoadCrowd();
+}
+
+// other players' guesses, drawn faint, plus their average
+async function trLoadCrowd() {
+  const level = tr.id + 1;
+  if (!trCrowds[level]) {
+    if (!me.token) return;
+    const res = await rpc('get_trend_guesses', { p_token: me.token, p_level: level });
+    if (!res.ok || !Array.isArray(res.data)) { $('#trCrowd').textContent = "Couldn't load other players' guesses."; return; }
+    trCrowds[level] = res.data.map(r => r.pts).filter(p => Array.isArray(p));
+  }
+  if (!tr || tr.id + 1 !== level) return;
+  const d = trItem();
+  const list = trCrowds[level].filter(p => p.length === trHidden(d));
+  const g = $('#trCrowdG');
+  if (!g) return;
+  g.innerHTML = '';
+  if (!list.length) { $('#trCrowd').textContent = 'You are the first to guess this one.'; return; }
+  const anchor = [d.show - 1, trFrac(d, d.v[d.show - 1])];
+  list.slice(0, 40).forEach(p => g.appendChild(trSvgEl('path', { class: 'line crowd', d: trPath(d, [anchor].concat(p.map((v, k) => [d.show + k, v / 1000]))) })));
+  const avg = list[0].map((_, k) => Math.round(list.reduce((s, p) => s + p[k], 0) / list.length));
+  $('#trAvgLine').setAttribute('d', trPath(d, [anchor].concat(avg.map((v, k) => [d.show + k, v / 1000]))));
+  const avgAcc = trAccuracy(d, avg);
+  $('#trCrowd').textContent = list.length + (list.length === 1 ? ' other guess' : ' other guesses') + ' · the crowd average would score ' + avgAcc.toFixed(1) + '%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    g.querySelectorAll('.crowd').forEach(n => n.classList.add('go'));
+    $('#trAvgLine').classList.add('go');
+  }));
+}
+
+async function trSendGuess() {
+  const pending = store.get('tr-pending', []).filter(x => x.level !== tr.id + 1);
+  pending.push({ level: tr.id + 1, pts: tr.pts.slice() });
+  store.set('tr-pending', pending.slice(-20));
+  trFlush();
+}
+
+async function trFlush() {
+  if (!me.token || testMode) return;
+  for (const p of store.get('tr-pending', [])) {
+    const res = await rpc('submit_trend', { p_token: me.token, p_level: p.level, p_pts: p.pts });
+    if (res.ok || res.error === 'bad_guess') store.set('tr-pending', store.get('tr-pending', []).filter(x => x.level !== p.level));
+    else break;
+  }
+}
+
+function trOpenStats() {
+  $('#trPlayed').textContent = trStats.played;
+  $('#trBest').textContent = trStats.played ? trStats.best.toFixed(1) + '%' : '-';
+  $('#trAvg').textContent = trStats.played ? (trStats.total / trStats.played).toFixed(1) + '%' : '-';
+  openModal(trStatsModal);
+}
+
+function trNewRound() {
+  clearToasts();
+  stopConfetti();
+  tr = trFresh();
+  trDraw = null;
+  trSave();
+  trPaintAll();
+  const main = $('.tr-main');
+  main.scrollTop = 0;
+  if (!reduceMotion) main.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+}
+
+function enterTrends() {
+  trFlush();
+  if (trEntered) return;
+  trEntered = true;
+  if (!store.get('tr-seen-help', false)) {
+    store.set('tr-seen-help', true);
+    setTimeout(() => { if (activeApp === 'trends') openModal(trHelpModal); }, 450);
+  }
+}
+
+function initTrends() {
+  const saved = store.get('tr-game', null);
+  tr = trValid(saved) ? saved : trFresh();
+  trPaintAll();
+  trSave();
+  trSvg.addEventListener('pointerdown', trDown);
+  trSvg.addEventListener('pointermove', trMove);
+  trSvg.addEventListener('pointerup', trUp);
+  trSvg.addEventListener('pointercancel', trUp);
+  $('#trClear').addEventListener('click', trClear);
+  $('#trSubmit').addEventListener('click', trSubmit);
+  $('#trNext').addEventListener('click', trNewRound);
+  $('#trStatsBtn').addEventListener('click', trOpenStats);
+  $('#trHelpBtn').addEventListener('click', () => openModal(trHelpModal));
 }
 
 /* =====================================================================
@@ -12122,6 +12611,7 @@ function lvMax(game) {
   if (game === 'unwordle') return UW_LEVELS;
   if (game === 'hangman') return HM_LEVELS;
   if (game === 'chess') return CH_LEVELS;
+  if (game === 'trends') return TR_LEVELS;
   if (game === 'wordsearch') return WS_LEVELS;
   return 1;
 }
@@ -12452,7 +12942,7 @@ function lvDailyWon(game, date, t0, t1, detail) {
 const fmtGuesses = n => n + '/6';
 const fmtMisses = n => (n === 0 ? 'Perfect' : n + (n === 1 ? ' miss' : ' misses'));
 const fmtHints = n => (n === 0 ? 'No hints' : n + (n === 1 ? ' hint' : ' hints'));
-const FORMATS = { guesses: fmtGuesses, misses: fmtMisses, hints: fmtHints, time: clockText, found: n => (1000 - n) + ' found' };
+const FORMATS = { guesses: fmtGuesses, misses: fmtMisses, hints: fmtHints, time: clockText, found: n => (1000 - n) + ' found', pct: n => ((1000 - n) / 10).toFixed(1) + '%' };
 
 const dailyCtx = (game, date) => ({ game: 'daily-' + game, level: dayNumber(date), title: game === 'wordle' ? 'Daily Wordle' : 'Daily Connections', sub: niceDate(date), fmt: 'time', daily: true });
 
@@ -12493,6 +12983,7 @@ function lvContext() {
   if (activeApp === 'wordsearch') return { game: 'wordsearch', level: ws.id + 1, title: 'Word Search', sub: '', fmt: 'time' };
   if (activeApp === 'hangman') return { game: 'hangman', level: hm.id + 1, title: 'Hangman', sub: '', fmt: 'time' };
   if (activeApp === 'chess') return { game: 'chess', level: ch.id + 1, title: 'Chess Puzzles', sub: CH_GOALS[chPuzzle().kind], fmt: 'time' };
+  if (activeApp === 'trends') return { game: 'trends', level: tr.id + 1, title: 'Trends', sub: '', fmt: 'pct', note: 'Closest guess' };
   return null;
 }
 
@@ -12510,7 +13001,7 @@ async function boardData(ctx) {
   return res.data;
 }
 
-const lossText = (ctx, s) => (ctx.fmt === 'guesses' ? 'Lost · ' + Math.floor(s / 10) + ' green' : ctx.fmt === 'misses' ? 'Lost · ' + s + '/4' : 'Lost');
+const lossText = (ctx, s) => (ctx.fmt === 'pct' ? 'Below 50% accuracy' : ctx.fmt === 'guesses' ? 'Lost · ' + Math.floor(s / 10) + ' green' : ctx.fmt === 'misses' ? 'Lost · ' + s + '/4' : 'Lost');
 
 const MEDAL = { 1: ['#fff3a8', '#e6b422', '#a87a00'], 2: ['#ffffff', '#c4ccd4', '#7d8791'], 3: ['#f6c79a', '#cd7f32', '#8a4e17'] };
 
@@ -12536,13 +13027,12 @@ function boardHtml(ctx, rows) {
   } else if (!rows.length) {
     frag.appendChild(el('div', 'lb-empty', ctx ? 'Nobody has beaten this one yet. Be the first!' : 'No one yet. Beat a level to get on the board!'));
   } else {
-    const list = el('ol', 'lb-list');
-    rows.forEach((r, i) => {
+    const scoreOf = r => (!ctx ? (r.beaten ? r.beaten + (r.beaten === 1 ? ' level' : ' levels') : 'Not ranked') : r.won === false ? lossText(ctx, r.score) : FORMATS[ctx.fmt](r.score));
+    const build = (r, i, cls) => {
       const mine = me.name && r.name.toLowerCase() === me.name.toLowerCase();
       const lost = !!ctx && r.won === false;
-      const medal = !lost && i < 3 ? i + 1 : 0;
-      const li = el('li', (mine ? 'me ' : '') + (lost ? 'lose ' : 'win ') + (medal ? 'm' + medal : ''));
-      li.style.animationDelay = Math.min(i, 10) * 0.03 + 's';
+      const idle = !ctx && !r.beaten;
+      const li = el('li', (mine ? 'me ' : '') + (idle ? 'idle ' : lost ? 'lose ' : 'win ') + cls);
       li.dataset.name = r.name;
       li.tabIndex = 0;
       if (ctx) {
@@ -12550,12 +13040,35 @@ function boardHtml(ctx, rows) {
         li.dataset.level = ctx.level;
         li.dataset.won = lost ? '0' : '1';
       }
-      const score = !ctx ? r.beaten + (r.beaten === 1 ? ' level' : ' levels') : lost ? lossText(ctx, r.score) : FORMATS[ctx.fmt](r.score);
+      const av = el('span', 'lb-av');
+      pfPaint(av, r.name, r.pfp || null);
+      return [li, av];
+    };
+    const podium = rows.length >= 3 && rows.slice(0, 3).every(r => ctx ? r.won !== false : r.beaten > 0);
+    const first = podium ? 3 : 0;
+    if (podium) {
+      const pod = el('ol', 'lb-pod');
+      [1, 0, 2].forEach(i => {
+        const r = rows[i];
+        const [li, av] = build(r, i, 'p' + (i + 1));
+        li.style.animationDelay = i * 0.08 + 's';
+        const nm = el('span', 'nm-t', r.name);
+        li.append(medalIcon(i + 1), av, nm, el('span', 'sc', scoreOf(r)));
+        if (r.badge) li.appendChild(tnBadgeEl(r.badge));
+        pod.appendChild(li);
+      });
+      frag.appendChild(pod);
+    }
+    const list = el('ol', 'lb-list');
+    if (first) list.start = 4;
+    rows.slice(first).forEach((r, k) => {
+      const i = k + first;
+      const [li, av] = build(r, i, '');
+      li.style.animationDelay = Math.min(k, 10) * 0.03 + 's';
       const nm = el('span', 'nm');
-      if (medal) nm.appendChild(medalIcon(medal));
-      nm.appendChild(el('span', 'nm-t', r.name));
+      nm.append(av, el('span', 'nm-t', r.name));
       if (r.badge) nm.appendChild(tnBadgeEl(r.badge));
-      li.append(el('span', 'rk', String(i + 1)), nm, el('span', 'sc', score));
+      li.append(el('span', 'rk', !ctx && !r.beaten ? '–' : String(i + 1)), nm, el('span', 'sc', scoreOf(r)));
       list.appendChild(li);
     });
     frag.appendChild(list);
@@ -12637,6 +13150,7 @@ function lvJump(level) {
   else if (activeApp === 'unwordle') uwNewRound();
   else if (activeApp === 'hangman') hmNewRound();
   else if (activeApp === 'chess') chNewRound();
+  else if (activeApp === 'trends') trNewRound();
   else if (activeApp === 'wordsearch') wsNewRound();
 }
 
@@ -12906,7 +13420,7 @@ const GAME_LIST = [
   ['wordle', 'Wordle', 'guesses'], ['wordle4', 'Wordle · 4 letters', 'guesses'], ['wordle6', 'Wordle · 6 letters', 'guesses'], ['wordle7', 'Wordle · 7 letters', 'guesses'],
   ['connections', 'Connections', 'misses'], ['connections-u', 'Connections · Unlocked', 'misses'],
   ['sudoku-easy', 'Sudoku · Easy', 'time'], ['sudoku-medium', 'Sudoku · Medium', 'time'], ['sudoku-hard', 'Sudoku · Hard', 'time'],
-  ['mini', 'Mini Crossword', 'time'], ['anagrams', 'Anagrams', 'hints'], ['bee', 'Spelling Bee', 'time'], ['unwordle', 'Unwordle', 'time'], ['hangman', 'Hangman', 'time'], ['chess', 'Chess Puzzles', 'time'], ['wordsearch', 'Word Search', 'time'],
+  ['mini', 'Mini Crossword', 'time'], ['anagrams', 'Anagrams', 'hints'], ['bee', 'Spelling Bee', 'time'], ['unwordle', 'Unwordle', 'time'], ['hangman', 'Hangman', 'time'], ['chess', 'Chess Puzzles', 'time'], ['trends', 'Trends', 'pct'], ['wordsearch', 'Word Search', 'time'],
   ['daily-flag-world-5min', 'Flags · World · 5 min', 'found'], ['daily-flag-world-timed', 'Flags · World · Timed', 'time'], ['daily-flag-eu-5min', 'Flags · Europe · 5 min', 'found'], ['daily-flag-eu-timed', 'Flags · Europe · Timed', 'time'], ['daily-flag-as-5min', 'Flags · Asia · 5 min', 'found'], ['daily-flag-as-timed', 'Flags · Asia · Timed', 'time'], ['daily-flag-af-5min', 'Flags · Africa · 5 min', 'found'], ['daily-flag-af-timed', 'Flags · Africa · Timed', 'time'], ['daily-flag-am-5min', 'Flags · Americas · 5 min', 'found'], ['daily-flag-am-timed', 'Flags · Americas · Timed', 'time'], ['daily-flag-oc-5min', 'Flags · Oceania · 5 min', 'found'], ['daily-flag-oc-timed', 'Flags · Oceania · Timed', 'time'],
   ['daily-geo-world-5min', 'Countries · World · 5 min', 'found'], ['daily-geo-world-timed', 'Countries · World · Timed', 'time'], ['daily-geo-eu-5min', 'Countries · Europe · 5 min', 'found'], ['daily-geo-eu-timed', 'Countries · Europe · Timed', 'time'], ['daily-geo-as-5min', 'Countries · Asia · 5 min', 'found'], ['daily-geo-as-timed', 'Countries · Asia · Timed', 'time'], ['daily-geo-af-5min', 'Countries · Africa · 5 min', 'found'], ['daily-geo-af-timed', 'Countries · Africa · Timed', 'time'], ['daily-geo-am-5min', 'Countries · Americas · 5 min', 'found'], ['daily-geo-am-timed', 'Countries · Americas · Timed', 'time'],
   ['daily-wordle', 'Daily Wordle', 'time'], ['daily-connections', 'Daily Connections', 'time']
@@ -15463,7 +15977,7 @@ init();
 initConnections();
 initSudoku();
 initMini();
-initAnagrams(); initBee(); initUnwordle(); initHangman(); initGeo(); initWordSearch(); initFlags(); initChess();
+initAnagrams(); initBee(); initUnwordle(); initHangman(); initGeo(); initWordSearch(); initFlags(); initChess(); initTrends();
 initHub();
 initEditor();
 initDaily(); initLevels(); initProfile(); initManager(); initScan(); initTourney(); initLook(); initAnim();
