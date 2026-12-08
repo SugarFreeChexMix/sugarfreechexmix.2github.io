@@ -3308,7 +3308,6 @@ h1.hub-title { letter-spacing: 0.01em; }
       <button class="sd-tool" id="sdUndo"><svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg><span>Undo</span></button>
       <button class="sd-tool" id="sdErase"><svg viewBox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></svg><span>Erase</span></button>
       <button class="sd-tool" id="sdNotes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span>Notes</span><i class="sd-flag" id="sdNotesFlag">off</i></button>
-      <button class="sd-tool" id="sdHint"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Hint</span></button>
     </div>
     <div class="sd-pad" id="sdPad"></div>
   </main>
@@ -3352,10 +3351,9 @@ h1.hub-title { letter-spacing: 0.01em; }
       <li>Tap a square, then tap a number. You can also use your keyboard.</li>
       <li>A wrong number turns red and adds a mistake. Erase it and try again.</li>
       <li>Turn on <b>Notes</b> to jot small pencil marks instead of a number.</li>
-      <li>Stuck? <b>Hint</b> fills in one square for you.</li>
     </ul>
     <hr>
-    <p class="note">Keys: 1-9 place a number, arrows move, Backspace erases, <b>N</b> toggles notes, <b>U</b> undoes, <b>H</b> gives a hint.</p>
+    <p class="note">Keys: 1-9 place a number, arrows move, Backspace erases, <b>N</b> toggles notes, <b>U</b> undoes.</p>
   </div>
 </div>
 <!-- mini crossword -->
@@ -3383,7 +3381,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     <div class="mc-board" id="mcBoard"></div>
     <div class="mc-tools">
       <button class="sd-tool" id="mcCheck"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span>Check</span></button>
-      <button class="sd-tool" id="mcReveal"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Reveal</span></button>
       <button class="sd-tool" id="mcList"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg><span>Clues</span></button>
       <button class="sd-tool" id="mcNew"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>New</span></button>
     </div>
@@ -3438,7 +3435,7 @@ h1.hub-title { letter-spacing: 0.01em; }
     <ul>
       <li>Tap a square to pick it. Tap it again to switch between across and down.</li>
       <li>Type with the keyboard below or your own keyboard.</li>
-      <li><b>Check</b> marks any wrong letters in red. <b>Reveal</b> fills in the whole word you're on.</li>
+      <li><b>Check</b> marks any wrong letters in red.</li>
       <li>The timer starts right away, so go fast!</li>
     </ul>
     <hr>
@@ -3472,7 +3469,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     </div>
     <div class="an-tools">
       <button class="sd-tool" id="anShuffle"><svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg><span>Shuffle</span></button>
-      <button class="sd-tool" id="anHint"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Hint</span></button>
       <button class="sd-tool" id="anNew"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>New</span></button>
     </div>
   </main>
@@ -3488,7 +3484,6 @@ h1.hub-title { letter-spacing: 0.01em; }
       <div class="stat"><div class="num" id="anSolved">0</div><div class="lbl">Solved</div></div>
       <div class="stat"><div class="num" id="anWords">0</div><div class="lbl">Words Found</div></div>
       <div class="stat"><div class="num" id="anBest">0</div><div class="lbl">Best Round</div></div>
-      <div class="stat"><div class="num" id="anClean">0</div><div class="lbl">No Hints</div></div>
     </div>
     <div class="an-missed hidden" id="anMissed"></div>
     <div class="end-footer hidden" id="anEndFooter">
@@ -3510,7 +3505,6 @@ h1.hub-title { letter-spacing: 0.01em; }
       <li>Tap letters or type to build a word. Words need 4 or more letters.</li>
       <li>Press <b>Enter</b> to try it. Each letter can be used once.</li>
       <li>The bar fills as you find the common words. Rare words still count as a bonus.</li>
-      <li><b>Hint</b> shows the start of a word you haven't found.</li>
     </ul>
     <hr>
     <p class="note">Keys: letters type, Enter tries the word, Backspace deletes, Space shuffles.</p>
@@ -3605,7 +3599,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     </div>
     <div class="uw-bottom">
       <div class="uw-tools">
-        <button class="sd-tool" id="uwHint"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Hint +30s</span></button>
       </div>
       <div class="uw-keys" id="uwKeys"></div>
     </div>
@@ -3621,7 +3614,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     <div class="stats-row">
       <div class="stat"><div class="num" id="uwSolved">0</div><div class="lbl">Solved</div></div>
       <div class="stat"><div class="num" id="uwBest">-</div><div class="lbl">Best Time</div></div>
-      <div class="stat"><div class="num" id="uwClean">0</div><div class="lbl">No Hints</div></div>
     </div>
     <div class="end-footer hidden" id="uwEndFooter">
       <button class="btn btn-main" id="uwAgain">Next Level</button>
@@ -3640,7 +3632,7 @@ h1.hub-title { letter-spacing: 0.01em; }
       <li><b>Yellow</b>: the letter is in the answer, in a different spot.</li>
       <li><b>Gray</b>: the letter is not in the answer.</li>
       <li>Tap a row to pick it. Wrong colors flash red.</li>
-      <li>Your time is your score. A hint adds 30 seconds.</li>
+      <li>Your time is your score.</li>
     </ul>
   </div>
 </div>
@@ -3687,7 +3679,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     </div>
     <div class="hm-bottom">
       <div class="uw-tools">
-        <button class="sd-tool" id="hmHint"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Hint +30s</span></button>
       </div>
       <div class="uw-keys" id="hmKeys"></div>
     </div>
@@ -3720,7 +3711,7 @@ h1.hub-title { letter-spacing: 0.01em; }
     <ul>
       <li>Pick a letter. If it's in the word, it shows up. If not, the drawing gets one more part.</li>
       <li>Six wrong guesses and the game is over.</li>
-      <li>Your time is your score. A hint reveals a letter and adds 30 seconds.</li>
+      <li>Your time is your score.</li>
       <li>Words get longer as the levels go up.</li>
     </ul>
     <hr>
@@ -3847,7 +3838,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     </div>
     <div class="ws-words" id="wsWords"></div>
     <div class="uw-tools">
-      <button class="sd-tool" id="wsHint"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Hint +30s</span></button>
     </div>
   </main>
 </div>
@@ -3878,7 +3868,7 @@ h1.hub-title { letter-spacing: 0.01em; }
     <ul>
       <li>Press on the first letter and drag across the word. Let go to check it.</li>
       <li>Words run in straight lines. Early levels go across and down, and later ones go diagonal and backwards too.</li>
-      <li>Your time is your score. A hint flashes the first letter of a word and adds 30 seconds.</li>
+      <li>Your time is your score.</li>
       <li>Grids get bigger and the lists get longer as the levels go up.</li>
     </ul>
   </div>
@@ -4007,7 +3997,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     </div>
     <div class="ch-msg" id="chMsg" aria-live="polite"></div>
     <div class="uw-tools">
-      <button class="sd-tool" id="chHint"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>Hint +30s</span></button>
     </div>
   </main>
 </div>
@@ -4021,7 +4010,6 @@ h1.hub-title { letter-spacing: 0.01em; }
     <div class="stats-row">
       <div class="stat"><div class="num" id="chSolved">0</div><div class="lbl">Solved</div></div>
       <div class="stat"><div class="num" id="chBest">-</div><div class="lbl">Best Time</div></div>
-      <div class="stat"><div class="num" id="chClean">0</div><div class="lbl">No Hints</div></div>
     </div>
     <div class="end-footer hidden" id="chEndFooter">
       <button class="btn btn-main" id="chAgain">Next Level</button>
@@ -4040,7 +4028,7 @@ h1.hub-title { letter-spacing: 0.01em; }
       <li>"Mate in 2" means you checkmate on your second move. The other side answers in between.</li>
       <li>"Winning move" puzzles have one move that wins a lot of material.</li>
       <li>A wrong move ends the level, so think first. There are no retries.</li>
-      <li>Your time is your score and it starts when the level opens. A hint shows which piece to move and adds 30 seconds.</li>
+      <li>Your time is your score and it starts when the level opens.</li>
     </ul>
     <hr>
     <p class="note">Pawns that reach the end become queens.</p>
@@ -7511,7 +7499,6 @@ function sdPaint() {
   const playing = sd.status === 'playing';
   $('#sdUndo').disabled = !playing || !sdHistory.length;
   $('#sdErase').disabled = !playing;
-  $('#sdHint').disabled = !playing;
   document.querySelectorAll('#sdDiff button').forEach(b => b.classList.toggle('on', b.dataset.diff === sd.diff));
 }
 
@@ -7611,19 +7598,6 @@ function sdUndo() {
   sdSave();
 }
 
-function sdHint() {
-  if (sd.status !== 'playing') return;
-  const open = i => sd.vals[i] !== sd.solution[i];
-  let target = sdSel >= 0 && sdEditable(sdSel) && open(sdSel) ? sdSel : -1;
-  if (target < 0) {
-    const options = sd.vals.map((_, i) => i).filter(i => sd.puzzle[i] === 0 && open(i));
-    if (!options.length) return;
-    target = options[Math.floor(Math.random() * options.length)];
-  }
-  sd.hints++;
-  sdSel = target;
-  sdSet(target, sd.solution[target], true);
-}
 
 function sdToggleNotes() {
   sdNotesOn = !sdNotesOn;
@@ -7757,7 +7731,6 @@ function initSudoku() {
   });
   $('#sdUndo').addEventListener('click', sdUndo);
   $('#sdErase').addEventListener('click', sdErase);
-  $('#sdHint').addEventListener('click', sdHint);
   $('#sdNotes').addEventListener('click', sdToggleNotes);
   $('#sdDiff').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -7778,7 +7751,6 @@ function initSudoku() {
     else if (e.key === 'ArrowRight') { e.preventDefault(); sdMove(0, 1); }
     else if (e.key === 'n' || e.key === 'N') sdToggleNotes();
     else if (e.key === 'u' || e.key === 'U') sdUndo();
-    else if (e.key === 'h' || e.key === 'H') sdHint();
   });
 
   // the clock only runs while the game is on screen and nothing is covering it
@@ -8413,7 +8385,7 @@ function mcPaint() {
   $('#mcClue').append(el('b', '', entry.num + (entry.dir === 'across' ? 'A' : 'D')), el('span', '', entry.clue));
   $('#mcTimer').textContent = fmtTime(mc.secs);
   const playing = mc.status === 'playing';
-  ['#mcCheck', '#mcReveal'].forEach(s => { $(s).disabled = !playing; });
+  ['#mcCheck'].forEach(s => { $(s).disabled = !playing; });
 }
 
 function mcFirstOpen(entry) {
@@ -8544,23 +8516,6 @@ function mcCheck() {
   }
 }
 
-function mcReveal() {
-  if (mc.status !== 'playing') return;
-  const lay = mcLayout(mc.id);
-  const entry = mcEntry();
-  mc.helps++;
-  entry.cells.forEach((i, k) => {
-    mc.letters[i] = lay.cells[i].letter;
-    mc.shown[i] = 1;
-    if (!reduceMotion) {
-      mcCells[i].animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 300, delay: k * 70, easing: 'ease-out' });
-    }
-  });
-  play('hint');
-  mcPaint();
-  mcSave();
-  mcCheckDone();
-}
 
 /* winning, stats, new puzzles */
 
@@ -8708,7 +8663,6 @@ function initMini() {
   $('#mcPrev').addEventListener('click', () => mcStep(-1));
   $('#mcNext').addEventListener('click', () => mcStep(1));
   $('#mcCheck').addEventListener('click', mcCheck);
-  $('#mcReveal').addEventListener('click', mcReveal);
   $('#mcNew').addEventListener('click', mcNewClick);
   $('#mcList').addEventListener('click', () => { mcRenderList(); openModal(mcCluesModal); });
   $('#mcStatsBtn').addEventListener('click', mcOpenStats);
@@ -8854,7 +8808,7 @@ function anPaintFound() {
   $('#anTotal').textContent = all.need.length;
   $('#anBar').style.width = (all.need.length ? (done / all.need.length) * 100 : 0) + '%';
   const playing = an.status === 'playing';
-  ['#anHint', '#anShuffle', '#anDel', '#anEnter'].forEach(s => { $(s).disabled = !playing; });
+  ['#anShuffle', '#anDel', '#anEnter'].forEach(s => { $(s).disabled = !playing; });
 }
 
 function anPaint() {
@@ -8951,22 +8905,6 @@ function anShuffleTiles() {
   anSave();
 }
 
-function anGiveHint() {
-  if (an.status !== 'playing') return;
-  const all = anWordsFor(an.id);
-  let word = an.hint && !an.found.includes(an.hint) ? an.hint : '';
-  if (!word) {
-    const left = all.need.filter(w => !an.found.includes(w));
-    if (!left.length) { toast('No more common words. Find the big one!', 1600); return; }
-    word = left[Math.floor(Math.random() * left.length)];
-    an.hint = word;
-    an.hints++;
-  }
-  play('hint');
-  anPaintFound();
-  anSave();
-  toast('Starts with ' + word.slice(0, 2).toUpperCase() + ', ' + word.length + ' letters', 2000);
-}
 
 /* winning, stats, new rounds */
 
@@ -8997,7 +8935,6 @@ function anRenderStats() {
   $('#anSolved').textContent = anStats.solved;
   $('#anWords').textContent = anStats.words;
   $('#anBest').textContent = anStats.best;
-  $('#anClean').textContent = anStats.clean;
   const won = an.status === 'won';
   const all = anWordsFor(an.id);
   const got = an.found.filter(w => all.need.includes(w)).length;
@@ -9088,7 +9025,6 @@ function initAnagrams() {
   $('#anDel').addEventListener('click', anDelete);
   $('#anEnter').addEventListener('click', anSubmit);
   $('#anShuffle').addEventListener('click', anShuffleTiles);
-  $('#anHint').addEventListener('click', anGiveHint);
   $('#anNew').addEventListener('click', anNewClick);
   $('#anStatsBtn').addEventListener('click', anOpenStats);
   $('#anHelpBtn').addEventListener('click', () => openModal(anHelpModal));
@@ -9549,7 +9485,6 @@ function uwPaint() {
       t.classList.remove('bad');
     });
   });
-  $('#uwHint').disabled = uw.status !== 'playing';
 }
 
 /* playing */
@@ -9611,19 +9546,6 @@ async function uwSubmit() {
   if (next < 0) uwWin();
 }
 
-function uwHint() {
-  if (uw.status !== 'playing' || uwBusy) return;
-  const p = uwPuzzle(uw.id);
-  const sol = p.rows[uw.active].sample;
-  const n = sol.startsWith(uwCurWord) ? uwCurWord.length + 1 : 1;
-  uwCurWord = sol.slice(0, Math.min(5, n));
-  uw.hints++;
-  uw.t0 = (uw.t0 || Date.now()) - 30000;
-  uwSave();
-  play('hint');
-  uwPaint();
-  toast('Hint used, +30 seconds', 1200);
-}
 
 /* winning, stats, new levels */
 
@@ -9656,7 +9578,6 @@ function uwOpenStats() {
   if (activeApp !== 'unwordle') return;
   $('#uwSolved').textContent = uwStats.solved;
   $('#uwBest').textContent = uwStats.best ? clockText(uwStats.best) : '-';
-  $('#uwClean').textContent = uwStats.clean;
   const won = uw.status === 'won';
   $('#uwResultLine').textContent = won ? uwPuzzle(uw.id).answer.toUpperCase() + ' · ' + clockText(uwSecs()) : '';
   $('#uwEndFooter').classList.toggle('hidden', !won);
@@ -9716,7 +9637,6 @@ function initUnwordle() {
   uwBuild();
   uwPaint();
   uwSave();
-  $('#uwHint').addEventListener('click', uwHint);
   $('#uwStatsBtn').addEventListener('click', uwOpenStats);
   $('#uwHelpBtn').addEventListener('click', () => openModal(uwHelpModal));
   $('#uwAgain').addEventListener('click', uwNewRound);
@@ -9816,7 +9736,6 @@ function hmPaint(animate) {
     k.classList.toggle('wrong', used && !hm.word.includes(ch));
     k.disabled = used || over;
   });
-  $('#hmHint').disabled = over;
 }
 
 /* playing */
@@ -9866,18 +9785,6 @@ function hmFinishEffects(won) {
   hmStatsTimer = setTimeout(hmOpenStats, won ? 2000 : 1600);
 }
 
-function hmHint() {
-  if (hm.status !== 'playing' || hmBusy) return;
-  const left = hm.word.split('').filter(ch => !hm.guessed.includes(ch));
-  if (left.length <= 1) { toast('Just one letter left. You can do it!', 1500); return; }
-  hm.guessed.push(left[Math.floor(Math.random() * left.length)]);
-  hm.hints++;
-  hm.t0 = (hm.t0 || Date.now()) - 30000;
-  hmSave();
-  play('hint');
-  toast('Hint used, +30 seconds', 1200);
-  hmPaint(true);
-}
 
 function hmOpenStats() {
   clearTimeout(hmStatsTimer);
@@ -9928,7 +9835,6 @@ function initHangman() {
     const k = e.target.closest('.uw-key[data-k]');
     if (k) hmGuess(k.dataset.k);
   });
-  $('#hmHint').addEventListener('click', hmHint);
   $('#hmStatsBtn').addEventListener('click', hmOpenStats);
   $('#hmHelpBtn').addEventListener('click', () => openModal(hmHelpModal));
   $('#hmAgain').addEventListener('click', hmNewRound);
@@ -10716,7 +10622,6 @@ function wsPaint(animate) {
     list.appendChild(chip);
   });
   document.querySelectorAll('#wsGrid .ws-cell').forEach(c => c.classList.remove('hint'));
-  $('#wsHint').disabled = ws.status !== 'playing';
   $('#wsBoard').style.pointerEvents = ws.status === 'playing' ? '' : 'none';
 }
 
@@ -10827,20 +10732,6 @@ function wsPointers() {
 
 /* hints, stats, new rounds */
 
-function wsHint() {
-  if (ws.status !== 'playing' || wsBusy) return;
-  const left = wsPuz.words.map((w, i) => i).filter(i => !ws.found.includes(i));
-  if (!left.length) return;
-  const word = wsPuz.words[left[Math.floor(Math.random() * left.length)]];
-  ws.hints++;
-  ws.t0 = (ws.t0 || Date.now()) - 30000;
-  wsSave();
-  play('hint');
-  toast('Hint used, +30 seconds', 1200);
-  document.querySelectorAll('#wsGrid .ws-cell').forEach(c => c.classList.remove('hint'));
-  const cell = document.querySelector('#wsGrid .ws-cell[data-r="' + word.r + '"][data-c="' + word.c + '"]');
-  if (cell) cell.classList.add('hint');
-}
 
 function wsOpenStats() {
   clearTimeout(wsStatsTimer);
@@ -10886,7 +10777,6 @@ function initWordSearch() {
   wsBuild();
   wsSave();
   wsPointers();
-  $('#wsHint').addEventListener('click', wsHint);
   $('#wsStatsBtn').addEventListener('click', wsOpenStats);
   $('#wsHelpBtn').addEventListener('click', () => openModal(wsHelpModal));
   $('#wsAgain').addEventListener('click', wsNewRound);
@@ -11415,7 +11305,6 @@ const CH_FILES = 'abcdefgh';
 let ch = null;
 let chGame = null;
 let chSel = null;
-let chHintSq = null;
 let chBusy = false;
 let chEntered = false;
 let chStatsTimer = null;
@@ -11533,7 +11422,6 @@ function chPaintMarks() {
     cell.classList.toggle('dot', !!t);
     cell.classList.toggle('cap', !!t && !!chGame.get(sq));
     cell.classList.toggle('check', sq === kingSq);
-    cell.classList.toggle('hintsq', sq === chHintSq && ch.status === 'playing');
     cell.classList.toggle('sol', !!sol && (sq === sol.slice(0, 2) || sq === sol.slice(2, 4)));
   });
 }
@@ -11544,7 +11432,6 @@ function chPaintInfo() {
   $('#chTurn').classList.toggle('black', black);
   $('#chTurnText').textContent = (black ? 'Black' : 'White') + ' to move';
   $('#chGoal').textContent = CH_GOALS[p.kind];
-  $('#chHint').disabled = ch.status !== 'playing';
 }
 
 function chSay(text, cls) {
@@ -11674,7 +11561,6 @@ function chPlay(options) {
   const expected = chExpected();
   const kind = chPuzzle().kind;
   chSel = null;
-  chHintSq = null;
   chGame.move({ from: mv.from, to: mv.to, promotion: mv.promotion });
   chShow(mv);
   const mate = chGame.isCheckmate();
@@ -11740,23 +11626,12 @@ function chLose(uci, mv) {
   chStatsTimer = setTimeout(chOpenStats, reduceMotion ? 700 : 2300);
 }
 
-function chHint() {
-  if (ch.status !== 'playing' || chBusy) return;
-  chHintSq = chExpected().slice(0, 2);
-  ch.hints++;
-  ch.t0 = (ch.t0 || Date.now()) - 30000;
-  chSave();
-  play('hint');
-  toast('Hint used, +30 seconds', 1200);
-  chPaintMarks();
-}
 
 function chOpenStats() {
   clearTimeout(chStatsTimer);
   if (activeApp !== 'chess') return;
   $('#chSolved').textContent = chStats.solved;
   $('#chBest').textContent = chStats.best ? clockText(chStats.best) : '-';
-  $('#chClean').textContent = chStats.clean;
   const over = ch.status !== 'playing';
   $('#chResultLine').textContent = over ? (ch.status === 'won' ? 'Solved · ' + clockText(chSecs()) : 'Best was ' + chSan(chExpected()) + ' · No retries') : '';
   $('#chEndFooter').classList.toggle('hidden', !over);
@@ -11775,7 +11650,6 @@ async function chNewRound() {
   ch = chFresh();
   ch.t0 = Date.now();
   chSel = null;
-  chHintSq = null;
   chPaintAll();
   chSave();
   main.getAnimations().forEach(a => a.cancel());
@@ -11803,7 +11677,6 @@ function initChess() {
   chBoardEl.addEventListener('pointermove', chMove);
   chBoardEl.addEventListener('pointerup', chUp);
   chBoardEl.addEventListener('pointercancel', chCancel);
-  $('#chHint').addEventListener('click', chHint);
   $('#chStatsBtn').addEventListener('click', chOpenStats);
   $('#chHelpBtn').addEventListener('click', () => openModal(chHelpModal));
   $('#chAgain').addEventListener('click', chNewRound);
