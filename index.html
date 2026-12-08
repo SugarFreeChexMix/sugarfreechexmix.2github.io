@@ -1859,6 +1859,21 @@ h1.ch-title { font-size: 1.6rem; }
 /* ---------- Trends ---------- */
 h1.tr-h1 { font-size: 1.6rem; }
 .hub-art-tr svg { width: 96px; height: 56px; display: block; }
+.dv-depth { font-size: 0.8rem; font-weight: 800; color: var(--sub); padding: 0 6px; }
+.dv-main { width: 100%; max-width: 520px; margin: 0 auto; padding: 10px 14px 24px; flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+.dv-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-top: 18px; }
+.dv-big { font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.dv-sub { color: var(--sub); font-size: 0.9rem; max-width: 380px; line-height: 1.4; }
+.dv-count { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.dv-bar { width: 100%; height: 8px; border-radius: 99px; background: rgba(128, 128, 128, 0.2); overflow: hidden; }
+.dv-bar i { display: block; height: 100%; width: 100%; background: var(--correct); transform-origin: left; }
+.dv-bar i.low { background: #d9534f; }
+.dv-in { width: 100%; height: 52px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.1rem; font-weight: 700; text-align: center; padding: 0 12px; outline: none; }
+.dv-in:focus { border-color: var(--text); }
+.dv-row { display: flex; gap: 8px; width: 100%; }
+.dv-row .btn { flex: 1; }
+.dv-ok { font-size: 1.05rem; font-weight: 800; color: var(--correct); }
+.dv-water { width: 120px; height: 120px; }
 .tr-main { width: 100%; max-width: 520px; margin: 0 auto; padding: 6px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-y: auto; height: calc(100vh - 51px - var(--dock)); }
 .tr-q { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; font-weight: 700; text-align: center; line-height: 1.2; padding-top: 6px; }
 .tr-what { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; }
@@ -2645,6 +2660,28 @@ body.in-editor .appsbtn { display: none; }
 
 .scan-top { display: flex; gap: 10px; margin-bottom: 4px; }
 .scan-top .scan-stat { flex: 1; }
+.dv-add { display: flex; gap: 8px; margin: 8px 0 12px; }
+.dv-add input, .dv-own input { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); padding: 0 10px; font-size: 0.9rem; }
+.dv-add .btn, .dv-own .btn { flex: none; height: 40px; padding: 0 14px; }
+.dv-q { display: block; width: 100%; text-align: left; border: 1px solid var(--border); border-radius: 12px; background: none; color: var(--text); padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+.dv-q b { display: block; font-size: 0.95rem; }
+.dv-q span { font-size: 0.75rem; color: var(--sub); }
+.dv-q.off { opacity: 0.55; }
+.dv-a { border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; }
+.dv-a.good { border-color: var(--correct); }
+.dv-a.bad { opacity: 0.5; }
+.dv-a-top { display: flex; align-items: baseline; gap: 8px; }
+.dv-a-top b { flex: 1; font-size: 0.95rem; word-break: break-word; }
+.dv-a-top small { color: var(--sub); font-size: 0.72rem; white-space: nowrap; }
+.dv-a-btns { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.dv-a-btns button { height: 30px; min-width: 30px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--sub); font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.dv-a-btns button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.dv-a-btns button.sug { border-style: dashed; color: var(--text); }
+.dv-own { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+.dv-own select { height: 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+.dv-bar2 { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+#edDvDetail > .btn, .dv-bar2 .btn { height: 34px; padding: 0 10px; font-size: 0.72rem; flex: 1; }
+#edDvDetail > .btn { flex: none; }
 .scan-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .scan-filters button { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--sub); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .scan-filters button.on { background: var(--border); color: var(--text); }
@@ -3123,6 +3160,14 @@ h1.hub-title { letter-spacing: 0.01em; }
         <div class="hub-name">Chess Puzzles</div>
         <div class="hub-desc">Find the winning move. Checkmate in a few moves, or win material.</div>
         <div class="hub-chip" id="chipCh">New</div>
+      </button>
+      <button class="hub-card" data-app="dive">
+        <div class="hub-art">
+          <div class="hub-art-tr"><svg viewBox="0 0 96 54" aria-hidden="true"><rect x="0" y="0" width="96" height="54" rx="4" fill="var(--filled)" opacity=".18"/><path d="M48 8c8 11 14 17 14 25a14 14 0 0 1-28 0c0-8 6-14 14-25z" fill="var(--filled)" opacity=".7"/><path d="M0 14q12-6 24 0t24 0 24 0 24 0" fill="none" stroke="var(--filled)" stroke-width="2" opacity=".5"/></svg></div>
+        </div>
+        <div class="hub-name">Deep Dive</div>
+        <div class="hub-desc">Name things for each question. The rarer your answer, the deeper you dive.</div>
+        <div class="hub-chip" id="chipDv">New</div>
       </button>
       <button class="hub-card" data-app="trends">
         <div class="hub-art">
@@ -4035,6 +4080,34 @@ h1.hub-title { letter-spacing: 0.01em; }
   </div>
 </div>
 <!-- trends -->
+<div class="app" id="dvApp">
+  <header>
+    <div class="hl">
+      <button class="icon-btn" id="dvHelpBtn" aria-label="How to play">
+        <svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+      </button>
+    </div>
+    <h1 class="tr-h1">Deep Dive<span class="inf">&#8734;</span></h1>
+    <div class="hr"><span class="dv-depth" id="dvDepth">0 m</span></div>
+  </header>
+  <main class="dv-main">
+    <div class="dv-stage" id="dvStage"></div>
+  </main>
+</div>
+
+<div class="modal" id="dvHelpModal" aria-hidden="true">
+  <div class="card help">
+    <button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2 class="big">How To Play</h2>
+    <p>You get a question like "Name a fruit". Type one answer before the timer runs out.</p>
+    <ul>
+      <li>Every answer you give is saved. Each question can only be answered once.</li>
+      <li>You will not see what other players typed.</li>
+      <li>Your answers help decide which answers count as common and which are rare, so the full game can be built from them.</li>
+    </ul>
+  </div>
+</div>
+
 <div class="app" id="trApp">
   <header>
     <div class="hl">
@@ -4385,6 +4458,17 @@ h1.hub-title { letter-spacing: 0.01em; }
         <div id="edScanList"></div>
       </div>
 
+      <div id="edTabDive" class="hidden">
+        <div id="edDvList">
+          <p class="ed-note">Players type answers in Deep Dive. Mark each answer good or bad and give good ones a rank. Players never see each other's answers.</p>
+          <p class="ed-msg" id="edDvMsg"></p>
+          <div class="scan-bulk"><button class="btn btn-ghost" id="edDvExport" type="button">Export everything (JSON)</button></div>
+          <div class="dv-add"><input id="edDvNewQ" type="text" maxlength="120" placeholder="New question, e.g. Name a fruit"><button class="btn btn-main" id="edDvAddQ" type="button">Add</button></div>
+          <div id="edDvQs"></div>
+        </div>
+        <div id="edDvDetail" class="hidden"></div>
+      </div>
+
       <div id="edTabList" class="hidden">
         <div class="mg-card mg-cal">
           <div class="mg-cal-head">
@@ -4473,6 +4557,7 @@ h1.hub-title { letter-spacing: 0.01em; }
     <button data-tab="players"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg><span>Players</span></button>
     <button data-tab="events"><svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><span>Events</span></button>
     <button data-tab="scan"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg><span>Scan</span><i class="scan-dot hidden" id="edScanDot"></i></button>
+    <button data-tab="dive"><svg viewBox="0 0 24 24"><path d="M12 2.5c3.5 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.4 6-11z"/></svg><span>Dive</span></button>
     <button data-tab="site"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Site</span></button>
   </nav>
 </div>
@@ -6353,9 +6438,9 @@ let activeApp = 'hub';
 let wordleEntered = false;
 let connEntered = false;
 
-const APP_IDS = { hub: 'hub', wordle: 'wordleApp', conn: 'connApp', sudoku: 'sdApp', mini: 'mcApp', anagrams: 'anApp', bee: 'beeApp', unwordle: 'uwApp', hangman: 'hmApp', geo: 'geoApp', wordsearch: 'wsApp', flags: 'flApp', chess: 'chApp', trends: 'trApp', editor: 'edApp' };
+const APP_IDS = { hub: 'hub', wordle: 'wordleApp', conn: 'connApp', sudoku: 'sdApp', mini: 'mcApp', anagrams: 'anApp', bee: 'beeApp', unwordle: 'uwApp', hangman: 'hmApp', geo: 'geoApp', wordsearch: 'wsApp', flags: 'flApp', chess: 'chApp', trends: 'trApp', dive: 'dvApp', editor: 'edApp' };
 
-const HUB_NAMES = { wordle: 'Wordle', conn: 'Connections', sudoku: 'Sudoku', mini: 'Mini Crossword', anagrams: 'Anagrams', bee: 'Spelling Bee', unwordle: 'Unwordle', hangman: 'Hangman', geo: 'Countries', wordsearch: 'Word Search', flags: 'Flags', chess: 'Chess Puzzles', trends: 'Trends' };
+const HUB_NAMES = { wordle: 'Wordle', conn: 'Connections', sudoku: 'Sudoku', mini: 'Mini Crossword', anagrams: 'Anagrams', bee: 'Spelling Bee', unwordle: 'Unwordle', hangman: 'Hangman', geo: 'Countries', wordsearch: 'Word Search', flags: 'Flags', chess: 'Chess Puzzles', trends: 'Trends', dive: 'Deep Dive' };
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 // counts how many days in a row any game was opened
@@ -6396,6 +6481,7 @@ function renderHub() {
   $('#chipWs').textContent = wsStats.solved ? 'Solved ' + wsStats.solved : 'New';
   $('#chipGeo').textContent = geoStats.played ? 'Played ' + geoStats.played : 'New';
   $('#chipCh').textContent = chStats.solved ? 'Solved ' + chStats.solved : 'New';
+  $('#chipDv').textContent = dvDepthM() ? dvDepthM() + ' m deep' : 'New';
   $('#chipTr').textContent = trStats.played ? 'Played ' + trStats.played : 'New';
   $('#chipHm').textContent = hmStats.solved ? 'Solved ' + hmStats.solved : 'New';
   $('#chipUw').textContent = uwStats.solved ? 'Solved ' + uwStats.solved : 'New';
@@ -6479,6 +6565,7 @@ function showApp(name) {
   if (name === 'flags') enterFlags();
   if (name === 'chess') enterChess();
   if (name === 'trends') enterTrends();
+  if (name === 'dive') enterDive();
   if (name === 'editor') enterEditor();
 }
 
@@ -12089,6 +12176,137 @@ function enterTrends() {
   }
 }
 
+/* =====================================================================
+   Deep Dive: players type answers; the Manager reviews and ranks them.
+   Players never see anyone else's answers.
+   ===================================================================== */
+const DV_SECONDS = 25;
+const DV_ERR = {
+  already_answered: 'You already answered that one.',
+  bad_answer: 'Type an answer first.',
+  no_question: 'That question is gone.',
+  no_player: 'Pick a name first.',
+  offline: "Can't reach the server right now."
+};
+let dvQueue = [], dvIdx = 0, dvTimer = null, dvEnd = 0, dvBusy = false, dvDone = 0;
+const dvStage = $('#dvStage');
+const dvHelpModal = $('#dvHelpModal');
+
+function dvDepthM() { return Number(store.get('dv-depth', 0)) || 0; }
+function dvSetDepth(n) {
+  store.set('dv-depth', n * 10);
+  $('#dvDepth').textContent = n * 10 + ' m';
+  $('#chipDv').textContent = n ? n * 10 + ' m deep' : 'New';
+}
+function dvClearTimer() { if (dvTimer) { cancelAnimationFrame(dvTimer); dvTimer = null; } }
+
+function dvIntro(msg) {
+  dvClearTimer();
+  dvStage.innerHTML = '';
+  dvStage.append(el('div', 'dv-big', 'Ready to dive?'),
+    el('div', 'dv-sub', msg || 'Seven quick questions. Type the first answer that comes to mind.'));
+  const go = el('button', 'btn btn-main', 'Dive in');
+  go.addEventListener('click', dvStart);
+  dvStage.appendChild(go);
+}
+
+async function dvStart() {
+  if (dvBusy) return;
+  if (!me || !me.token) { dvIntro('Pick a name on the leaderboard first, then come back.'); return; }
+  dvBusy = true;
+  dvStage.innerHTML = '';
+  dvStage.appendChild(el('div', 'dv-sub', 'Finding questions...'));
+  const res = await rpc('dive_next', { p_token: me.token, p_count: 7 });
+  dvBusy = false;
+  if (!res.ok) { dvIntro(DV_ERR.offline + ' Try again in a moment.'); return; }
+  dvQueue = Array.isArray(res.data) ? res.data : [];
+  dvIdx = 0; dvDone = 0;
+  if (!dvQueue.length) { dvIntro('You answered every question for now. Check back soon for more.'); return; }
+  dvShow();
+}
+
+function dvShow() {
+  dvClearTimer();
+  if (dvIdx >= dvQueue.length) { dvFinish(); return; }
+  const q = dvQueue[dvIdx];
+  dvStage.innerHTML = '';
+  const count = el('div', 'dv-count', 'Question ' + (dvIdx + 1) + ' of ' + dvQueue.length);
+  const prompt = el('div', 'dv-big', q.prompt);
+  const bar = el('div', 'dv-bar'); const fill = el('i'); bar.appendChild(fill);
+  const input = el('input', 'dv-in');
+  input.type = 'text'; input.maxLength = 40; input.placeholder = 'Your answer';
+  input.autocomplete = 'off'; input.autocapitalize = 'words'; input.spellcheck = false;
+  input.setAttribute('aria-label', 'Your answer');
+  const row = el('div', 'dv-row');
+  const skip = el('button', 'btn btn-ghost', 'Skip');
+  const send = el('button', 'btn btn-main', 'Submit');
+  row.append(skip, send);
+  const msg = el('div', 'dv-sub', '');
+  dvStage.append(count, bar, prompt, input, row, msg);
+  setTimeout(() => input.focus(), 50);
+  let finished = false;
+  const next = () => { if (finished) return; finished = true; dvClearTimer(); dvIdx++; dvShow(); };
+  const submit = async () => {
+    if (finished || dvBusy) return;
+    const text = input.value.trim();
+    if (!text) { msg.textContent = DV_ERR.bad_answer; return; }
+    dvBusy = true; send.disabled = true; skip.disabled = true; input.disabled = true;
+    const res = await rpc('dive_answer', { p_token: me.token, p_question: q.id, p_text: text });
+    dvBusy = false;
+    if (!res.ok && !/already_answered/.test(res.error || '')) {
+      send.disabled = false; skip.disabled = false; input.disabled = false;
+      msg.textContent = (/no_question/.test(res.error || '') ? DV_ERR.no_question : DV_ERR.offline) + ' Try again or skip.';
+      return;
+    }
+    if (res.ok) { dvDone++; dvSetDepth(Number(res.data) || (dvDepthM() / 10 + 1)); }
+    finished = true; dvClearTimer();
+    dvStage.innerHTML = '';
+    dvStage.appendChild(el('div', 'dv-ok', res.ok ? 'Saved' : DV_ERR.already_answered));
+    setTimeout(() => { dvIdx++; if (activeApp === 'dive') dvShow(); }, 650);
+  };
+  send.addEventListener('click', submit);
+  skip.addEventListener('click', next);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+  dvEnd = performance.now() + DV_SECONDS * 1000;
+  const tick = now => {
+    if (finished) return;
+    const left = Math.max(0, dvEnd - now);
+    fill.style.transform = 'scaleX(' + (left / (DV_SECONDS * 1000)) + ')';
+    fill.classList.toggle('low', left < 6000);
+    if (left <= 0) { if (input.value.trim() && !dvBusy) submit(); else next(); return; }
+    dvTimer = requestAnimationFrame(tick);
+  };
+  dvTimer = requestAnimationFrame(tick);
+}
+
+function dvFinish() {
+  dvClearTimer();
+  dvStage.innerHTML = '';
+  dvStage.append(el('div', 'dv-big', dvDone ? 'Nice dive' : 'Back to the surface'),
+    el('div', 'dv-sub', dvDone ? 'You saved ' + dvDone + ' answer' + (dvDone === 1 ? '' : 's') + '. You are now ' + dvDepthM() + ' m deep.' : 'No answers saved this time.'));
+  const again = el('button', 'btn btn-main', 'Dive again');
+  again.addEventListener('click', dvStart);
+  dvStage.appendChild(again);
+}
+
+async function enterDive() {
+  dvSetDepth(dvDepthM() / 10);
+  if (!store.get('dv-seen-help', false)) {
+    store.set('dv-seen-help', true);
+    setTimeout(() => { if (activeApp === 'dive') openModal(dvHelpModal); }, 450);
+  }
+  if (!dvQueue.length || dvIdx >= dvQueue.length) dvIntro();
+  if (me && me.token) {
+    const r = await rpc('dive_depth', { p_token: me.token });
+    if (r.ok && Number(r.data) > dvDepthM() / 10) dvSetDepth(Number(r.data));
+  }
+}
+
+function initDive() {
+  $('#dvDepth').textContent = dvDepthM() + ' m';
+  $('#dvHelpBtn').addEventListener('click', () => openModal(dvHelpModal));
+}
+
 function initTrends() {
   const saved = store.get('tr-game', null);
   tr = trValid(saved) ? saved : trFresh();
@@ -13836,11 +14054,13 @@ function edTab(name) {
   $('#edTabSite').classList.toggle('hidden', name !== 'site');
   $('#edTabEvents').classList.toggle('hidden', name !== 'events');
   $('#edTabScan').classList.toggle('hidden', name !== 'scan');
+  $('#edTabDive').classList.toggle('hidden', name !== 'dive');
   $('.ed-main').scrollTop = 0;
   if (name === 'list') edRenderList();
   if (name === 'home') edHomeLoad();
   if (name === 'events') edTnLoad();
   if (name === 'scan') edScanLoad();
+  if (name === 'dive') edDvLoad();
   if (name === 'home') edScanCounts();
   if (name === 'players' && edAuth && !edPlayers.length) edLoadPlayers();
 }
@@ -15174,6 +15394,152 @@ function edScanRender() {
   rows.forEach(f => box.appendChild(scanCard(f)));
 }
 
+/* ---------- Manager: Deep Dive ---------- */
+const DV_RANK_NAMES = ['', 'Shallow', 'Reef', 'Open water', 'Deep', 'Trench'];
+let edDvQ = null, edDvAns = [];
+
+function dvSay(text, bad) { mgSay('#edDvMsg', text, bad ? 'bad' : ''); }
+function dvSuggest(n, total) { const f = n / Math.max(1, total); return f >= 0.15 ? 1 : f >= 0.06 ? 2 : f >= 0.02 ? 3 : f >= 0.006 ? 4 : 5; }
+async function dvAdm(fn, args) {
+  const res = await edAdmin(fn, args, dvSay);
+  if (!res.ok && /admin_dive|dive_|schema cache|http_404/.test(res.error || '') && !/denied/.test(res.error || '')) dvSay('Run supabase-update-11.sql in Supabase first.', true);
+  return res;
+}
+
+async function edDvLoad() {
+  edDvShowList();
+  if (!$('#edAdminPw').value) { dvSay('Unlock admin first (the box at the top).', true); return; }
+  dvSay('Loading...');
+  const res = await dvAdm('admin_dive_overview', {});
+  if (!res.ok) return;
+  dvSay('');
+  const box = $('#edDvQs'); box.innerHTML = '';
+  const rows = Array.isArray(res.data) ? res.data : [];
+  if (!rows.length) box.appendChild(el('p', 'ed-note', 'No questions yet.'));
+  rows.forEach(q => {
+    const b = el('button', 'dv-q' + (q.active ? '' : ' off'));
+    b.type = 'button';
+    b.append(el('b', '', q.prompt), el('span', '', q.responses + ' responses, ' + q.groups + ' answers, ' + q.fresh + ' to review, ' + q.good + ' ranked' + (q.active ? '' : ', hidden')));
+    b.addEventListener('click', () => edDvOpen(q));
+    box.appendChild(b);
+  });
+}
+
+function edDvShowList() { $('#edDvList').classList.remove('hidden'); $('#edDvDetail').classList.add('hidden'); }
+
+async function edDvOpen(q) {
+  edDvQ = q;
+  $('#edDvList').classList.add('hidden');
+  $('#edDvDetail').classList.remove('hidden');
+  const d = $('#edDvDetail'); d.innerHTML = '';
+  d.appendChild(el('p', 'ed-note', 'Loading...'));
+  const res = await dvAdm('admin_dive_answers', { p_question: q.id });
+  if (!res.ok) { edDvShowList(); return; }
+  edDvAns = Array.isArray(res.data) ? res.data : [];
+  edDvRender();
+}
+
+function edDvRender() {
+  const q = edDvQ, d = $('#edDvDetail'); d.innerHTML = '';
+  const back = el('button', 'btn btn-ghost', 'Back'); back.type = 'button';
+  back.addEventListener('click', edDvLoad);
+  d.append(back, el('h3', '', q.prompt));
+  const total = edDvAns.reduce((a, x) => a + (x.seed ? 0 : x.n), 0);
+  d.appendChild(el('p', 'ed-note', total + ' player responses.' + (total < 20 ? ' That is few, so treat the suggested ranks as rough.' : '') + ' Rank 1 = most common, 5 = rarest.'));
+
+  const bar = el('div', 'dv-bar2');
+  const accept = el('button', 'btn btn-ghost', 'Accept suggested'); accept.type = 'button';
+  accept.addEventListener('click', async () => {
+    const items = edDvAns.filter(a => a.status === 'new' && !a.seed).map(a => ({ id: a.id, rank: dvSuggest(a.n, total) }));
+    if (!items.length) { dvSay('Nothing new to accept.'); return; }
+    const r = await dvAdm('admin_dive_set_many', { p_items: items });
+    if (r.ok) { dvSay('Accepted ' + items.length + '.'); edDvOpen(q); }
+  });
+  const act = el('button', 'btn btn-ghost', q.active ? 'Hide from players' : 'Show to players'); act.type = 'button';
+  act.addEventListener('click', async () => {
+    const r = await dvAdm('admin_dive_question', { p_id: q.id, p_active: !q.active, p_live: null });
+    if (r.ok) { q.active = !q.active; edDvRender(); }
+  });
+  const del = el('button', 'btn btn-ghost', 'Delete question'); del.type = 'button';
+  del.addEventListener('click', async () => {
+    if (!confirm('Delete this question and all its answers?')) return;
+    const r = await dvAdm('admin_dive_delete_question', { p_id: q.id });
+    if (r.ok) edDvLoad();
+  });
+  bar.append(accept, act, del);
+  d.appendChild(bar);
+
+  const own = el('div', 'dv-own');
+  const oi = el('input'); oi.type = 'text'; oi.maxLength = 40; oi.placeholder = 'Add an answer yourself';
+  const os = el('select');
+  for (let r = 1; r <= 5; r++) { const o = el('option', '', r + ' ' + DV_RANK_NAMES[r]); o.value = r; os.appendChild(o); }
+  const ob = el('button', 'btn btn-main', 'Add'); ob.type = 'button';
+  ob.addEventListener('click', async () => {
+    if (!oi.value.trim()) return;
+    const r = await dvAdm('admin_dive_add_answer', { p_question: q.id, p_text: oi.value.trim(), p_rank: Number(os.value) });
+    if (r.ok) edDvOpen(q);
+  });
+  own.append(oi, os, ob);
+  d.appendChild(own);
+
+  edDvAns.forEach(a => {
+    const card = el('div', 'dv-a ' + (a.status === 'good' ? 'good' : a.status === 'bad' ? 'bad' : ''));
+    const top = el('div', 'dv-a-top');
+    const pct = total && !a.seed ? Math.round(a.n / total * 100) + '%' : '';
+    top.append(el('b', '', a.shown), el('small', '', (a.seed ? 'yours' : a.n + ' player' + (a.n === 1 ? '' : 's') + ' ' + pct)));
+    const btns = el('div', 'dv-a-btns');
+    const sug = dvSuggest(a.n, total);
+    const set = async (status, rank) => {
+      const r = await dvAdm('admin_dive_set', { p_id: a.id, p_status: status, p_rank: rank });
+      if (r.ok) { a.status = status; a.rank = rank; edDvRender(); }
+    };
+    for (let r = 1; r <= 5; r++) {
+      const b = el('button', (a.status === 'good' && a.rank === r ? 'on ' : '') + (a.status === 'new' && !a.seed && r === sug ? 'sug' : ''), String(r));
+      b.type = 'button'; b.title = DV_RANK_NAMES[r];
+      b.addEventListener('click', () => set('good', r));
+      btns.appendChild(b);
+    }
+    const bad = el('button', a.status === 'bad' ? 'on' : '', 'Bad'); bad.type = 'button';
+    bad.addEventListener('click', () => set('bad', null));
+    const merge = el('button', '', 'Merge'); merge.type = 'button';
+    merge.addEventListener('click', async () => {
+      const opts = edDvAns.filter(x => x.id !== a.id).map(x => x.shown);
+      const to = prompt('Merge "' + a.shown + '" into which answer? Type it exactly:\n' + opts.slice(0, 12).join(', '));
+      if (!to) return;
+      const target = edDvAns.find(x => x.shown.toLowerCase() === to.trim().toLowerCase());
+      if (!target) { dvSay('No answer called that.', true); return; }
+      const r = await dvAdm('admin_dive_merge', { p_from: a.id, p_into: target.id });
+      if (r.ok) edDvOpen(edDvQ);
+    });
+    btns.append(bad, merge);
+    card.append(top, btns);
+    d.appendChild(card);
+  });
+}
+
+async function edDvAddQ() {
+  const inp = $('#edDvNewQ');
+  if (!inp.value.trim()) return;
+  const r = await dvAdm('admin_dive_add_question', { p_prompt: inp.value.trim() });
+  if (r.ok) { inp.value = ''; edDvLoad(); }
+}
+
+async function edDvExport() {
+  dvSay('Exporting...');
+  const res = await dvAdm('admin_dive_export', {});
+  if (!res.ok) return;
+  const text = JSON.stringify(res.data, null, 1);
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = el('a'); a.href = url; a.download = 'deep-dive-export.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    dvSay('Downloaded deep-dive-export.json');
+  } catch (e) {
+    try { await navigator.clipboard.writeText(text); dvSay('Copied to clipboard.'); } catch (e2) { dvSay('Could not export.', true); }
+  }
+}
+
 async function edScanLoad() {
   if (!$('#edAdminPw').value) { scanSay('Unlock admin first (the box at the top).', true); return; }
   scanSay('Loading...');
@@ -15216,6 +15582,8 @@ async function edScanCounts() {
 }
 
 function initScan() {
+  $('#edDvAddQ').addEventListener('click', edDvAddQ);
+  $('#edDvExport').addEventListener('click', edDvExport);
   $('#edScanFilters').addEventListener('click', e => {
     const b = e.target.closest('button[data-st]');
     if (!b) return;
@@ -15946,7 +16314,7 @@ init();
 initConnections();
 initSudoku();
 initMini();
-initAnagrams(); initBee(); initUnwordle(); initHangman(); initGeo(); initWordSearch(); initFlags(); initChess(); initTrends();
+initAnagrams(); initBee(); initUnwordle(); initHangman(); initGeo(); initWordSearch(); initFlags(); initChess(); initTrends(); initDive();
 initHub();
 initEditor();
 initDaily(); initLevels(); initProfile(); initManager(); initScan(); initTourney(); initLook(); initAnim();
