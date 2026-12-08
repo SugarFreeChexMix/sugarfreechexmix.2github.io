@@ -10599,7 +10599,7 @@ const WS_THEMES = [
 const wsStatsModal = $('#wsStatsModal');
 const wsHelpModal = $('#wsHelpModal');
 
-const WS_LEVELS = 100;
+const WS_LEVELS = 200;
 const WS_DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
 let ws = null;
 let wsPuz = null;
@@ -10609,15 +10609,18 @@ let wsEntered = false;
 let wsStats = Object.assign({ solved: 0, best: 0, words: 0 }, store.get('ws-stats', {}));
 let wsDrag = null;
 
-const wsSize = id => 6 + Math.floor(id / 17);
-const wsWordCount = id => 4 + Math.floor(id / 12);
+const wsSize = id => Math.min(12, 6 + Math.floor(id / 17));
+const wsWordCount = id => Math.min(18, 4 + Math.floor(id / 12));
 const wsDirCount = id => Math.min(8, 2 + Math.floor(id / 14));
 
 // the same grid for everyone on a given level
 function wsPuzzle(id) {
   const rand = mulberry32(hashStr('wordsearch' + id));
   const size = wsSize(id);
-  const theme = WS_THEMES[(id * 5) % WS_THEMES.length];
+  // the first 100 levels use one theme, later ones mix two so there are enough words
+  const first = WS_THEMES[(id * 5) % WS_THEMES.length];
+  const second = id >= 100 ? WS_THEMES[(id * 7 + 3) % WS_THEMES.length] : first;
+  const theme = second === first ? first : [first[0] + ' + ' + second[0], Array.from(new Set(first[1].concat(second[1])))];
   const pool = seededShuffle(theme[1].filter(w => w.length <= size), rand);
   const dirs = WS_DIRS.slice(0, wsDirCount(id));
   const grid = Array.from({ length: size }, () => Array(size).fill(''));
@@ -11859,7 +11862,35 @@ const TR_DATA = [
   T('Price of oil', 'Dollars per barrel', 2000, '29 25 25 29 38 55 65 73 97 62 80 111 112 109 99 52 44 54 71 64 42 71 101 82', 13, 0, 120, '$', '', 0),
   T('Price of gold', 'Dollars per ounce', 2000, '279 271 310 364 410 445 604 695 872 973 1225 1572 1669 1411 1266 1160 1250 1257 1269 1393 1770 1799 1801 1943', 13, 0, 2100, '$', '', 0),
   T('US inflation rate', 'Percent price rise in the year', 2000, '3.4 2.8 1.6 2.3 2.7 3.4 3.2 2.8 3.8 -0.4 1.6 3.2 2.1 1.5 1.6 0.1 1.3 2.1 2.4 1.8 1.2 4.7 8.0 4.1', 14, -2, 10, '', '%', 1),
-  T('Electric cars sold worldwide', 'Millions of cars', 2012, '0.1 0.2 0.3 0.5 0.8 1.2 2.0 2.2 3.1 6.6 10.5 14.2', 6, 0, 16, '', 'M', 1)
+  T('Electric cars sold worldwide', 'Millions of cars', 2012, '0.1 0.2 0.3 0.5 0.8 1.2 2.0 2.2 3.1 6.6 10.5 14.2', 6, 0, 16, '', 'M', 1),
+  T('US population', 'Millions of people', 2000, '282 285 288 290 293 296 298 301 304 307 309 312 314 317 319 321 323 325 327 328 331 332 333 335', 12, 250, 350, '', 'M', 0),
+  T('World population', 'Billions of people', 1990, '5.33 5.42 5.50 5.58 5.67 5.75 5.83 5.91 5.99 6.07 6.14 6.22 6.30 6.38 6.46 6.54 6.62 6.71 6.79 6.88 6.96 7.05 7.14 7.22 7.31 7.39 7.48 7.56 7.64 7.72 7.80 7.88 7.95 8.03', 18, 5, 8.5, '', 'B', 1),
+  T('India population', 'Billions of people', 2000, '1.06 1.08 1.09 1.11 1.13 1.15 1.17 1.18 1.20 1.22 1.24 1.25 1.27 1.28 1.30 1.31 1.33 1.34 1.36 1.37 1.38 1.39 1.41 1.43', 12, 0.9, 1.6, '', 'B', 2),
+  T('China population', 'Billions of people', 2000, '1.26 1.27 1.28 1.29 1.30 1.30 1.31 1.32 1.32 1.33 1.34 1.34 1.35 1.36 1.37 1.37 1.38 1.39 1.40 1.40 1.41 1.41 1.41 1.41', 18, 1.2, 1.45, '', 'B', 2),
+  T('California population', 'Millions of people', 2010, '37.3 37.7 38.0 38.3 38.6 38.9 39.1 39.3 39.5 39.5 39.5 39.2 39.0 38.9', 8, 33, 41, '', 'M', 1),
+  T('Texas population', 'Millions of people', 2010, '25.2 25.6 26.1 26.5 27.0 27.5 27.9 28.3 28.7 29.0 29.2 29.5 30.0 30.5', 7, 24, 32, '', 'M', 1),
+  T('How long Americans live', 'Years, on average', 2000, '76.8 77.0 77.0 77.5 77.6 77.6 77.8 78.1 78.2 78.5 78.7 78.7 78.8 78.8 78.9 78.7 78.7 78.6 78.7 78.8 77.0 76.4 77.5', 14, 74, 80, '', '', 1),
+  T('Babies born in the US each year', 'Millions of babies', 2000, '4.06 4.03 4.02 4.09 4.11 4.14 4.27 4.32 4.25 4.13 3.99 3.95 3.95 3.93 3.99 3.98 3.95 3.86 3.79 3.75 3.61 3.66 3.67', 11, 3, 4.6, '', 'M', 2),
+  T('3-point shots tried per NBA team each game', 'Shots per game', 2010, '18.1 18.0 18.4 20.0 21.5 22.4 24.1 27.0 29.0 32.0 34.1 34.6 35.2 34.2', 7, 10, 40, '', '', 0),
+  T('Smartphones shipped worldwide', 'Billions of phones', 2010, '0.30 0.47 0.72 1.0 1.2 1.4 1.47 1.54 1.55 1.37 1.30 1.35 1.21 1.17', 7, 0, 1.8, '', 'B', 1),
+  T('Rocket launches to orbit worldwide', 'Launches per year', 2010, '74 84 78 81 92 87 90 92 114 102 114 146 186 223', 7, 0, 250, '', '', 0),
+  T('Billionaires in the world', 'Number of people', 2010, '1011 1210 1226 1426 1645 1826 1810 2043 2208 2153 2095 2755 2668 2640', 7, 800, 3000, '', '', 0),
+  T('Video game industry money made', 'Billions of dollars', 2012, '70 79 83 91 99 109 135 148 180 193 184 184', 6, 50, 210, '$', 'B', 0),
+  T('Starbucks stores in the world', 'Thousands of stores', 2007, '15.8 16.7 16.6 16.9 17.2 18.9 20.4 21.9 23.8 25.7 27.3 29.3 31.3 32.7 33.8 35.7 38.0', 8, 10, 40, '', 'k', 1),
+  T('Ethereum price at the end of each year', 'Dollars', 2016, '8 756 133 129 737 3683 1197 2283', 4, 0, 4000, '$', '', 0),
+  T('Apple yearly sales', 'Billions of dollars', 2007, '24 37 43 65 108 157 171 183 234 216 229 266 260 274 366 394 383', 9, 0, 420, '$', 'B', 0),
+  T('Amazon yearly sales', 'Billions of dollars', 2005, '8.5 10.7 14.8 19.2 24.5 34.2 48.1 61.1 74.5 89 107 136 178 233 280 386 470 514 575', 10, 0, 600, '$', 'B', 0),
+  T('Google (Alphabet) yearly sales', 'Billions of dollars', 2005, '6.1 10.6 16.6 21.8 23.7 29.3 37.9 46.0 55.5 66.0 74.9 90.3 110.9 136.8 161.9 182.5 257.6 282.8 307.4', 10, 0, 330, '$', 'B', 0),
+  T('Price of a 30-second Super Bowl ad', 'Millions of dollars', 2000, '2.1 2.2 1.9 2.1 2.3 2.4 2.5 2.6 2.7 3.0 2.95 3.0 3.5 3.8 4.0 4.5 4.6 5.0 5.2 5.0 5.6 5.5 6.5 7.0', 12, 0, 8, '$', 'M', 1),
+  T('Acres burned by wildfires in the US', 'Millions of acres', 2000, '7.4 3.6 6.9 4.0 8.1 8.7 9.9 9.3 5.3 5.9 3.4 8.7 9.3 4.3 3.6 10.1 5.5 10.0 8.8 4.7 10.1 7.1 7.6 2.7', 12, 0, 11, '', 'M', 1),
+  T('Price of a Big Mac in the US', 'Dollars', 2000, '2.43 2.54 2.49 2.71 2.90 3.06 3.10 3.41 3.57 3.54 3.73 4.07 4.33 4.56 4.80 4.79 5.04 5.30 5.51 5.58 5.71 5.65 5.15 5.58', 12, 2, 6, '$', '', 2),
+  T('Carbon dioxide in the air', 'Parts per million', 1990, '354 355 356 357 358 360 362 363 366 368 369 371 373 375 377 379 381 383 385 387 389 391 393 396 399 401 404 407 410 412 414 417 419 421', 17, 340, 430, '', '', 0),
+  T('Size of the world economy', 'Trillions of dollars', 2000, '33.8 33.5 34.9 39.5 45.1 47.7 51.6 58.0 64.3 60.1 66.7 73.5 75.0 77.5 79.1 75.0 76.2 81.0 86.6 87.8 85.2 97.7 101.0 105.4', 12, 0, 120, '$', 'T', 0),
+  T('US interest rate set by the Fed', 'Percent', 2000, '6.2 3.9 1.7 1.1 1.4 3.2 5.0 5.0 1.9 0.2 0.2 0.1 0.1 0.1 0.1 0.1 0.4 1.0 1.8 2.2 0.4 0.1 1.7 5.0', 12, 0, 7, '', '%', 1),
+  T('Wind power built worldwide', 'Gigawatts', 2010, '198 238 283 318 370 433 487 540 591 650 733 825 906', 7, 0, 1000, '', ' GW', 0),
+  T('Visits to US national parks', 'Millions of visits', 2000, '285 279 277 266 277 273 273 275 274 285 282 279 283 274 293 307 331 331 318 327 237 297 312 325', 12, 200, 350, '', 'M', 0),
+  T('New cars sold in the US each year', 'Millions of cars', 2000, '17.4 17.5 16.8 16.7 16.9 17.0 16.5 16.1 13.1 10.4 11.6 12.8 14.5 15.5 16.5 17.5 17.5 17.2 17.3 17.0 14.5 14.9 13.7 15.5', 12, 8, 19, '', 'M', 1),
+  T('Price of electricity in US homes', 'Cents per kilowatt hour', 2000, '8.2 8.6 8.4 8.7 8.9 9.5 10.4 10.6 11.3 11.5 11.5 11.7 11.9 12.1 12.5 12.7 12.5 12.9 12.9 13.0 13.2 13.7 15.0 16.0', 12, 6, 18, '', '¢', 1)
 ];
 
 const TR_LEVELS = TR_DATA.length;
@@ -11871,7 +11902,7 @@ const trStatsModal = $('#trStatsModal');
 const trHelpModal = $('#trHelpModal');
 const trSvg = $('#trSvg');
 
-const TR_ORDER = seededShuffle(TR_DATA.map((d, i) => i), mulberry32(6151));
+const TR_ORDER = seededShuffle(TR_DATA.map((d, i) => i), mulberry32(7703));
 const TR_W = 340, TR_H = 300, TR_L = 40, TR_R = 12, TR_T = 12, TR_B = 28;
 const TR_PW = TR_W - TR_L - TR_R, TR_PH = TR_H - TR_T - TR_B;
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -11898,11 +11929,11 @@ const trSvgEl = (name, attrs, text) => {
 
 function trFresh() {
   const id = lvCur('trends') - 1;
-  return { id, pts: Array(trHidden(TR_DATA[TR_ORDER[id]])).fill(null), status: 'playing', acc: 0 };
+  return { id, g: TR_ORDER[id], pts: Array(trHidden(TR_DATA[TR_ORDER[id]])).fill(null), status: 'playing', acc: 0 };
 }
 
 function trValid(s) {
-  if (!s || !Number.isInteger(s.id) || s.id < 0 || s.id >= TR_LEVELS) return false;
+  if (!s || !Number.isInteger(s.id) || s.id < 0 || s.id >= TR_LEVELS || s.g !== TR_ORDER[s.id]) return false;
   if (!['playing', 'won', 'lost'].includes(s.status)) return false;
   const n = trHidden(TR_DATA[TR_ORDER[s.id]]);
   if (!Array.isArray(s.pts) || s.pts.length !== n) return false;
@@ -12114,14 +12145,14 @@ function trShowResult(animate) {
 
 // other players' guesses, drawn faint, plus their average
 async function trLoadCrowd() {
-  const level = tr.id + 1;
+  const level = TR_ORDER[tr.id] + 1;
   if (!trCrowds[level]) {
     if (!me.token) return;
     const res = await rpc('get_trend_guesses', { p_token: me.token, p_level: level });
     if (!res.ok || !Array.isArray(res.data)) { $('#trCrowd').textContent = "Couldn't load other players' guesses."; return; }
     trCrowds[level] = res.data.map(r => r.pts).filter(p => Array.isArray(p));
   }
-  if (!tr || tr.id + 1 !== level) return;
+  if (!tr || TR_ORDER[tr.id] + 1 !== level) return;
   const d = trItem();
   const list = trCrowds[level].filter(p => p.length === trHidden(d));
   const g = $('#trCrowdG');
@@ -12141,8 +12172,8 @@ async function trLoadCrowd() {
 }
 
 async function trSendGuess() {
-  const pending = store.get('tr-pending', []).filter(x => x.level !== tr.id + 1);
-  pending.push({ level: tr.id + 1, pts: tr.pts.slice() });
+  const pending = store.get('tr-pending', []).filter(x => x.level !== TR_ORDER[tr.id] + 1);
+  pending.push({ level: TR_ORDER[tr.id] + 1, pts: tr.pts.slice() });
   store.set('tr-pending', pending.slice(-20));
   trFlush();
 }
