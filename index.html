@@ -1895,6 +1895,11 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-main .btn:active { transform: translateY(2px) scale(0.98); }
 .dv-go { animation: dvIn 0.5s backwards, dvGlow 1.8s ease-in-out 0.6s infinite; }
 @keyframes dvGlow { 50% { box-shadow: 0 0 0 8px rgba(92,240,192,0.18), 0 0 26px rgba(92,240,192,0.5); } }
+.dv-logo { position: relative; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 26px; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0.08) 60%); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35), 0 10px 30px rgba(0,0,0,0.3), 0 0 40px rgba(108,212,255,0.35); animation: dvIn 0.6s backwards, dvFloat 3.2s ease-in-out 0.6s infinite; }
+.dv-logo svg { width: 64px; height: 64px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+.dv-logo i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); animation: dvLogoRing 2.8s ease-out infinite; opacity: 0; }
+.dv-logo i:nth-child(2) { animation-delay: 1.4s; }
+@keyframes dvLogoRing { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
 .dv-drop { width: 86px; height: 86px; animation: dvFloat 3s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
 @keyframes dvFloat { 50% { transform: translateY(-10px) rotate(4deg); } }
 .dv-meter { position: absolute; z-index: 4; right: 8px; top: 14px; bottom: 14px; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.65rem; font-weight: 800; color: rgba(255,255,255,0.8); }
@@ -3214,7 +3219,7 @@ h1.hub-title { letter-spacing: 0.01em; }
       </button>
       <button class="hub-card" data-app="dive">
         <div class="hub-art">
-          <div class="hub-art-tr"><svg viewBox="0 0 96 54" aria-hidden="true"><rect x="0" y="0" width="96" height="54" rx="4" fill="var(--filled)" opacity=".18"/><path d="M48 8c8 11 14 17 14 25a14 14 0 0 1-28 0c0-8 6-14 14-25z" fill="var(--filled)" opacity=".7"/><path d="M0 14q12-6 24 0t24 0 24 0 24 0" fill="none" stroke="var(--filled)" stroke-width="2" opacity=".5"/></svg></div>
+          <div class="hub-art-tr"><svg viewBox="0 0 96 54" aria-hidden="true"><defs><linearGradient id="dvSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa3d8"/><stop offset=".55" stop-color="#0d5a94"/><stop offset="1" stop-color="#06284d"/></linearGradient></defs><rect width="96" height="54" rx="8" fill="url(#dvSea)"/><path d="M0 13q8-5 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><circle cx="20" cy="40" r="2.4" fill="none" stroke="#fff" opacity=".4"/><circle cx="30" cy="30" r="1.6" fill="none" stroke="#fff" opacity=".4"/><circle cx="14" cy="26" r="1.3" fill="none" stroke="#fff" opacity=".35"/><path d="M48 9c7 9.500 11 14.500 11 19.500a11 11 0 0 1-22 0c0-5 4-10 11-19.500z" fill="#fff"/><path d="M48 16c4.500 6.200 7 9.500 7 12.600a7 7 0 0 1-14 0c0-3.100 2.500-6.400 7-12.600z" fill="#6cd4ff"/><rect x="82" y="8" width="5" height="38" rx="2.500" fill="#000" opacity=".35"/><rect x="82" y="8" width="5" height="22" rx="2.500" fill="#9a63ff"/><circle cx="84.500" cy="30" r="4.200" fill="#fff"/></svg></div>
         </div>
         <div class="hub-name">Deep Dive</div>
         <div class="hub-desc">Name things for each question. The rarer your answer, the deeper you dive.</div>
@@ -12347,7 +12352,7 @@ function dvIntro(msg) {
   dvReveal.classList.add('hidden');
   dvM = 0; dvMeter(0);
   dvStage.innerHTML = '';
-  dvStage.innerHTML = '<svg class="dv-drop" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5c3.5 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.4 6-11z"/><path fill="#6cd4ff" d="M12 6c2.4 3.3 4 5.6 4 7.6a4 4 0 0 1-8 0C8 11.600 9.600 9.300 12 6z"/></svg>';
+  dvStage.innerHTML = '<div class="dv-logo"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5c3.5 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.4 6-11z"/><path fill="#6cd4ff" d="M12 6c2.4 3.3 4 5.6 4 7.6a4 4 0 0 1-8 0C8 11.6 9.6 9.3 12 6z"/></svg></div>';
   dvStage.append(el('div', 'dv-big dv-title', 'Ready to dive?'),
     el('div', 'dv-sub', msg || 'Seven questions. The rarer your answer, the deeper you go.'));
   const go = el('button', 'btn btn-main dv-go', 'Dive in');
