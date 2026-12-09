@@ -1866,7 +1866,36 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-dark { position: absolute; inset: 0; background: #00040c; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
 .dv-rays { position: absolute; inset: 0; pointer-events: none; opacity: 0.35; transition: opacity 1.4s; background: repeating-linear-gradient(100deg, rgba(255,255,255,0.0) 0 40px, rgba(255,255,255,0.12) 60px, rgba(255,255,255,0) 90px); animation: dvSway 9s ease-in-out infinite alternate; mask-image: linear-gradient(#000, transparent 70%); -webkit-mask-image: linear-gradient(#000, transparent 70%); }
 @keyframes dvSway { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
-.dv-bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dv-bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; transition: transform 1.6s cubic-bezier(0.3, 0.9, 0.3, 1); transform: translateY(calc(var(--dv-f, 0) * -50px)); }
+.dv-caustics { position: absolute; left: 0; right: 0; top: 0; height: 40%; pointer-events: none; opacity: calc(0.5 - var(--dv-f, 0) * 0.6); background: radial-gradient(ellipse 40% 30% at 20% 0%, rgba(255,255,255,0.35), transparent 70%), radial-gradient(ellipse 35% 25% at 70% 0%, rgba(255,255,255,0.3), transparent 70%); animation: dvCaustic 6s ease-in-out infinite alternate; }
+@keyframes dvCaustic { to { transform: translateX(40px) scaleX(1.2); filter: blur(3px); } }
+.dv-life { position: absolute; inset: 0; pointer-events: none; overflow: hidden; transition: transform 1.6s cubic-bezier(0.3, 0.9, 0.3, 1); transform: translateY(calc(var(--dv-f, 0) * -90px)); }
+.dv-creature { position: absolute; left: 0; color: #02263f; animation: dvSwim linear infinite; will-change: transform; }
+.dv-creature svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.dv-creature.shallow { opacity: calc(0.45 - var(--dv-f, 0) * 0.5); color: #0b4f7a; }
+.dv-creature.deep { opacity: clamp(0, calc((var(--dv-f, 0) - 0.25) * 1.6), 0.7); color: #000a18; }
+.dv-creature.flip svg { transform: scaleX(-1); }
+@keyframes dvSwim { from { transform: translateX(-30vw) translateY(0); } 25% { transform: translateX(10vw) translateY(-14px); } 50% { transform: translateX(50vw) translateY(10px); } 75% { transform: translateX(90vw) translateY(-8px); } to { transform: translateX(135vw) translateY(0); } }
+.dv-creature.rev { animation-direction: reverse; }
+.dv-creature.jelly { animation: dvJelly 9s ease-in-out infinite alternate; color: #8fe0ff; opacity: clamp(0, calc((var(--dv-f, 0) - 0.15) * 1.4), 0.55); filter: drop-shadow(0 0 8px #6cd4ff); }
+@keyframes dvJelly { from { transform: translateY(40px) scale(1); } 50% { transform: translateY(-20px) scale(1.08, 0.94); } to { transform: translateY(20px) scale(0.96, 1.05); } }
+.dv-creature.angler { color: #0a1322; opacity: clamp(0, calc((var(--dv-f, 0) - 0.5) * 3), 0.9); }
+.dv-creature.angler::after { content: ''; position: absolute; left: 6%; top: -6%; width: 9px; height: 9px; border-radius: 50%; background: #ffe98a; box-shadow: 0 0 14px 6px rgba(255, 233, 138, 0.8); animation: dvLure 1.6s ease-in-out infinite alternate; }
+@keyframes dvLure { to { opacity: 0.4; transform: translateY(4px); } }
+.dv-kelp { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; transition: transform 1.6s cubic-bezier(0.3, 0.9, 0.3, 1); transform: translateY(calc(var(--dv-f, 0) * 260px)); opacity: 0.55; }
+.dv-kelp i { position: absolute; bottom: -6px; width: 14px; border-radius: 14px 14px 0 0; background: linear-gradient(180deg, #1c8f5f, #0a4a38); transform-origin: bottom center; animation: dvSway2 4s ease-in-out infinite alternate; }
+@keyframes dvSway2 { from { transform: rotate(-7deg) skewX(-3deg); } to { transform: rotate(7deg) skewX(3deg); } }
+.dv-plankton { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, 0.7); animation: dvDrift linear infinite; }
+@keyframes dvDrift { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.8; } to { transform: translate(-30px, -120px); opacity: 0; } }
+.dv-burst { position: absolute; z-index: 5; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.8); background: rgba(255,255,255,0.12); pointer-events: none; animation: dvBurst 1.4s ease-out forwards; }
+@keyframes dvBurst { to { transform: translate(var(--bx), var(--by)); opacity: 0; } }
+.dv-main.shake { animation: dvQuake 0.5s; }
+@keyframes dvQuake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(6px, -3px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, -2px); } }
+.dv-stage { perspective: 800px; }
+.dv-stage > .dv-big { animation-name: dvTitleIn; animation-duration: 0.7s; }
+@keyframes dvTitleIn { from { opacity: 0; transform: translateY(26px) rotateX(35deg) scale(0.92); filter: blur(6px); } }
+.dv-input-glow { animation: dvIn 0.5s backwards, dvBreathe 3s ease-in-out 0.6s infinite; }
+@keyframes dvBreathe { 50% { box-shadow: 0 0 0 3px rgba(92, 240, 192, 0.12); } }
 .dv-bubbles span { position: absolute; bottom: -20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); animation: dvRise linear infinite; }
 @keyframes dvRise { from { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(-50vh) translateX(14px); } to { transform: translateY(-110vh) translateX(-8px); opacity: 0; } }
 .dv-stage { position: relative; z-index: 2; height: 100%; max-width: 520px; margin: 0 auto; padding: 22px 76px 24px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; overflow-y: auto; }
@@ -4163,7 +4192,10 @@ h1.hub-title { letter-spacing: 0.01em; }
   <main class="dv-main" id="dvMain">
     <div class="dv-dark" id="dvDark"></div>
     <div class="dv-rays" id="dvRays"></div>
+    <div class="dv-caustics"></div>
+    <div class="dv-life" id="dvLife"></div>
     <div class="dv-bubbles" id="dvBubbles"></div>
+    <div class="dv-kelp" id="dvKelp"></div>
     <div class="dv-stage" id="dvStage"></div>
     <aside class="dv-meter" id="dvMeter" aria-label="Depth meter">
       <div class="dv-m-top">0 m</div>
@@ -12380,8 +12412,55 @@ function dvMeter(m, hit) {
   dv.style.top = f * 100 + '%';
   $('#dvMNow').textContent = m + ' m';
   $('#dvDark').style.opacity = String(f * 0.7);
+  dvMain.style.setProperty('--dv-f', String(f));
   $('#dvRays').style.opacity = String(0.35 * (1 - f));
   if (hit) { dv.classList.remove('hit'); void dv.offsetWidth; dv.classList.add('hit'); }
+}
+
+const DV_ART = {
+  fish: '<svg viewBox="0 0 60 30"><path d="M2 15 C14 2 36 2 48 13 L58 4 L58 26 L48 17 C36 28 14 28 2 15Z"/></svg>',
+  shark: '<svg viewBox="0 0 120 40"><path d="M2 22 C30 10 60 8 92 16 L104 4 L102 20 L118 12 L110 26 L118 34 L100 30 C70 38 30 36 2 22Z M54 12 L64 0 L70 12Z"/></svg>',
+  whale: '<svg viewBox="0 0 160 60"><path d="M4 36 C20 8 90 6 130 26 L156 10 L150 34 L158 52 L130 42 C90 62 24 60 4 36Z"/></svg>',
+  jelly: '<svg viewBox="0 0 40 60"><path d="M4 22 C4 6 36 6 36 22 Z"/><path d="M8 24 Q6 40 10 56 M16 24 Q14 40 18 58 M24 24 Q26 40 22 58 M32 24 Q34 40 30 54" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
+  angler: '<svg viewBox="0 0 80 50"><path d="M6 28 C10 8 52 6 66 24 L78 14 L76 38 L66 30 C52 48 12 48 6 28Z"/></svg>'
+};
+function dvLife() {
+  const box = $('#dvLife'); box.innerHTML = '';
+  const kelp = $('#dvKelp'); kelp.innerHTML = '';
+  if (reduceMotion) return;
+  const add = (kind, cls, w, top, dur, delay, rev) => {
+    const c = el('div', 'dv-creature ' + cls + (rev ? ' rev flip' : ''));
+    c.style.cssText = 'width:' + w + 'px;top:' + top + '%;animation-duration:' + dur + 's;animation-delay:-' + delay + 's';
+    c.innerHTML = DV_ART[kind];
+    box.appendChild(c);
+  };
+  for (let i = 0; i < 9; i++) add('fish', 'shallow', 26 + Math.random() * 30, 8 + Math.random() * 60, 22 + Math.random() * 22, Math.random() * 30, Math.random() < 0.5);
+  for (let i = 0; i < 2; i++) add('shark', 'deep', 150 + Math.random() * 60, 25 + Math.random() * 45, 38 + Math.random() * 14, Math.random() * 40, i === 1);
+  add('whale', 'deep', 280, 55 + Math.random() * 25, 70, 20, Math.random() < 0.5);
+  for (let i = 0; i < 3; i++) {
+    const j = el('div', 'dv-creature jelly'); j.style.cssText = 'width:' + (28 + i * 8) + 'px;left:' + (12 + i * 28) + '%;top:' + (30 + i * 15) + '%;animation-delay:-' + i * 3 + 's';
+    j.innerHTML = DV_ART.jelly; box.appendChild(j);
+  }
+  for (let i = 0; i < 2; i++) add('angler', 'angler', 90, 62 + i * 14, 46 + i * 10, i * 18, i === 1);
+  for (let i = 0; i < 26; i++) {
+    const pl = el('span', 'dv-plankton');
+    pl.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;animation-duration:' + (6 + Math.random() * 8) + 's;animation-delay:-' + Math.random() * 10 + 's';
+    box.appendChild(pl);
+  }
+  for (let i = 0; i < 12; i++) {
+    const k = el('i'); k.style.cssText = 'left:' + (2 + i * 8.4) + '%;height:' + (50 + Math.random() * 70) + 'px;animation-delay:-' + Math.random() * 4 + 's;animation-duration:' + (3 + Math.random() * 3) + 's';
+    kelp.appendChild(k);
+  }
+}
+function dvBurst(n) {
+  if (reduceMotion) return;
+  const dv = $('#dvMDiver').getBoundingClientRect(), host = dvMain.getBoundingClientRect();
+  for (let i = 0; i < n; i++) {
+    const b = el('span', 'dv-burst'), size = 6 + Math.random() * 14;
+    b.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (dv.left - host.left + 10) + 'px;top:' + (dv.top - host.top + 10) + 'px;--bx:' + (-40 - Math.random() * 160) + 'px;--by:' + (-30 - Math.random() * 140) + 'px';
+    dvMain.appendChild(b);
+    setTimeout(() => b.remove(), 1500);
+  }
 }
 
 function dvBubbles() {
@@ -12529,7 +12608,8 @@ function dvResult(rank, shown) {
   );
   dvReveal.classList.remove('hidden');
   dvReveal.style.animation = 'none'; void dvReveal.offsetWidth; dvReveal.style.animation = '';
-  setTimeout(() => dvMeter(dvM, true), 350);
+  setTimeout(() => { dvMeter(dvM, true); dvBurst(8 + gain / 6); }, 350);
+  if (rank >= 4 && !reduceMotion) { dvMain.classList.remove('shake'); void dvMain.offsetWidth; dvMain.classList.add('shake'); }
   play(rank >= 5 ? 'win' : rank >= 3 ? 'flip' : 'key');
   if (rank === 5) launchConfetti();
   let gone = false;
@@ -12580,6 +12660,7 @@ function enterDive() {
 function initDive() {
   dvMain.classList.toggle('calm', reduceMotion);
   dvBubbles();
+  dvLife();
   $('#dvDepth').textContent = dvDepthM() + ' m';
   $('#dvHelpBtn').addEventListener('click', () => openModal(dvHelpModal));
 }
