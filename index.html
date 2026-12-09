@@ -1929,6 +1929,8 @@ h1.tr-h1 { font-size: 1.6rem; }
 @keyframes dvPop { from { transform: scale(0); } }
 .dv-total { font-family: Georgia, serif; font-size: 3.4rem; font-weight: 900; text-shadow: 0 0 30px rgba(108,212,255,0.7); }
 .dv-main.calm *, .dv-main.calm *::before, .dv-main.calm *::after { animation: none !important; transition-duration: 0.01s !important; }
+.dv-ask { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.dv-ask .btn { width: 100%; flex: none; height: 50px; }
 .dv-ok { font-size: 1.05rem; font-weight: 800; color: #5cf0c0; }
 .tr-main { width: 100%; max-width: 520px; margin: 0 auto; padding: 6px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-y: auto; height: calc(100vh - 51px - var(--dock)); }
 .tr-q { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; font-weight: 700; text-align: center; line-height: 1.2; padding-top: 6px; }
@@ -2735,6 +2737,18 @@ body.in-editor .appsbtn { display: none; }
 .dv-a-btns button.sug { border-style: dashed; color: var(--text); }
 .dv-own { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
 .dv-own select { height: 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+.dv-rv-q { font-family: Georgia, serif; font-size: 1.1rem; font-weight: 700; margin: 6px 0; }
+.dv-rv-a { border: 2px solid var(--correct); border-radius: 14px; padding: 12px; margin: 6px 0 10px; text-align: center; }
+.dv-rv-a b { display: block; font-size: 1.5rem; word-break: break-word; }
+.dv-rv-a span { font-size: 0.78rem; color: var(--sub); }
+.dv-rv-list { display: flex; flex-direction: column; gap: 5px; max-height: 42vh; overflow-y: auto; margin-bottom: 8px; }
+.dv-rv-opt { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
+.dv-rv-opt.close { border-color: #ffb020; background: rgba(255, 176, 32, 0.12); }
+.dv-rv-opt.on { background: var(--text); color: var(--bg); }
+.dv-rv-opt b { flex: 1; font-size: 0.92rem; }
+.dv-rv-opt small { color: inherit; opacity: 0.7; font-size: 0.7rem; }
+.dv-rv-opt i { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 0.75rem; color: #04101f; background: #7fe3ff; }
+.dv-rv-opt i.rk2 { background: #4fc3ff; } .dv-rv-opt i.rk3 { background: #5b8cff; } .dv-rv-opt i.rk4 { background: #9a63ff; } .dv-rv-opt i.rk5 { background: #e24bff; }
 .dv-bar2 { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 #edDvDetail > .btn, .dv-bar2 .btn { height: 34px; padding: 0 10px; font-size: 0.72rem; flex: 1; }
 #edDvDetail > .btn { flex: none; }
@@ -4529,6 +4543,7 @@ h1.hub-title { letter-spacing: 0.01em; }
 
       <div id="edTabDive" class="hidden">
         <div id="edDvList">
+          <div class="scan-bulk"><button class="btn btn-main" id="edDvReview" type="button">Review answers</button></div>
           <p class="ed-note">Players type answers in Deep Dive. Mark each answer good or bad and give good ones a rank. Players never see each other's answers.</p>
           <p class="ed-msg" id="edDvMsg"></p>
           <div class="scan-bulk"><button class="btn btn-ghost" id="edDvExport" type="button">Export everything (JSON)</button></div>
@@ -12397,9 +12412,23 @@ function dvShow() {
   setTimeout(() => input.focus(), 120);
   let finished = false;
   const next = () => { if (finished) return; finished = true; dvClearTimer(); dvRound.push(null); dvIdx++; dvShow(); };
-  const submit = async () => {
+  let asking = false, lastNow = 0;
+  const showAsk = (text, guess) => {
+    asking = true;
+    input.classList.add('hidden'); row.classList.add('hidden'); msg.textContent = '';
+    const box = el('div', 'dv-ask');
+    box.append(el('div', 'dv-count', 'Did you mean'), el('div', 'dv-big', guess));
+    const yes = el('button', 'btn btn-main', 'Yes, ' + guess);
+    const no = el('button', 'btn btn-ghost', 'No, keep "' + text + '"');
+    yes.addEventListener('click', () => { asking = false; box.remove(); submit(guess, true); });
+    no.addEventListener('click', () => { asking = false; box.remove(); submit(text, true); });
+    box.append(yes, no);
+    dvStage.appendChild(box);
+    play('flip');
+  };
+  const submit = async (given, checked) => {
     if (finished || dvBusy) return;
-    const text = input.value.trim();
+    const text = (typeof given === 'string' ? given : input.value).trim();
     if (!text) {
       msg.textContent = 'Type an answer first.';
       input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
@@ -12407,6 +12436,12 @@ function dvShow() {
       return;
     }
     dvBusy = true; send.disabled = true; skip.disabled = true; input.disabled = true;
+    if (!checked) {
+      const sg = await rpc('dive_suggest', { p_token: me.token, p_question: q.id, p_text: text });
+      if (sg.ok && typeof sg.data === 'string' && sg.data && sg.data.toLowerCase() !== text.toLowerCase()) {
+        dvBusy = false; showAsk(text, sg.data); return;
+      }
+    }
     let res = await rpc('dive_answer2', { p_token: me.token, p_question: q.id, p_text: text });
     if (!res.ok && /dive_answer2|schema cache|http_404|PGRST202/.test(res.error || '')) {
       res = await rpc('dive_answer', { p_token: me.token, p_question: q.id, p_text: text });
@@ -12425,16 +12460,18 @@ function dvShow() {
     const shown = d && typeof d === 'object' && d.shown ? d.shown : text;
     dvResult(rank, shown);
   };
-  send.addEventListener('click', submit);
+  send.addEventListener('click', () => submit());
   skip.addEventListener('click', next);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
   dvEnd = performance.now() + DV_SECONDS * 1000;
   const tick = now => {
     if (finished) return;
+    if (asking) { dvEnd += now - (lastNow || now); lastNow = now; dvTimer = requestAnimationFrame(tick); return; }
+    lastNow = now;
     const left = Math.max(0, dvEnd - now);
     fill.style.transform = 'scaleX(' + (left / (DV_SECONDS * 1000)) + ')';
     fill.classList.toggle('low', left < 6000);
-    if (left <= 0) { if (input.value.trim() && !dvBusy) submit(); else next(); return; }
+    if (left <= 0) { if (input.value.trim() && !dvBusy) submit(undefined, true); else next(); return; }
     dvTimer = requestAnimationFrame(tick);
   };
   dvTimer = requestAnimationFrame(tick);
@@ -15619,6 +15656,7 @@ async function edDvLoad() {
   const res = await dvAdm('admin_dive_overview', {});
   if (!res.ok) return;
   dvSay('');
+  edDvPendingCount();
   const box = $('#edDvQs'); box.innerHTML = '';
   const rows = Array.isArray(res.data) ? res.data : [];
   if (!rows.length) box.appendChild(el('p', 'ed-note', 'No questions yet.'));
@@ -15723,6 +15761,108 @@ function edDvRender() {
   });
 }
 
+/* ---------- Manager: review unknown answers one by one ---------- */
+let edDvQueue = [];
+
+async function edDvPendingCount() {
+  const res = await edAdmin('admin_dive_pending', {}, () => {});
+  const b = $('#edDvReview');
+  if (res.ok && Array.isArray(res.data)) b.textContent = 'Review answers (' + res.data.length + ')';
+  else b.textContent = 'Review answers';
+}
+
+function dvDist(a, b) {
+  a = a.toLowerCase().replace(/[^a-z0-9]/g, ''); b = b.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+
+async function edDvReview() {
+  if (!$('#edAdminPw').value) { dvSay('Unlock admin first (the box at the top).', true); return; }
+  dvSay('Loading...');
+  const res = await dvAdm('admin_dive_pending', {});
+  if (!res.ok) return;
+  dvSay('');
+  edDvQueue = Array.isArray(res.data) ? res.data : [];
+  $('#edDvList').classList.add('hidden');
+  $('#edDvDetail').classList.remove('hidden');
+  edDvReviewShow();
+}
+
+async function edDvReviewShow() {
+  const d = $('#edDvDetail'); d.innerHTML = '';
+  const back = el('button', 'btn btn-ghost', 'Back'); back.type = 'button';
+  back.addEventListener('click', edDvLoad);
+  d.appendChild(back);
+  if (!edDvQueue.length) { d.appendChild(el('p', 'ed-note', 'Nothing left to review.')); return; }
+  const it = edDvQueue[0];
+  d.appendChild(el('p', 'ed-note', edDvQueue.length + ' left to review'));
+  d.appendChild(el('div', 'dv-rv-q', it.prompt));
+  const card = el('div', 'dv-rv-a');
+  card.append(el('b', '', it.shown), el('span', '', it.n + ' player' + (it.n === 1 ? '' : 's') + ' typed this'));
+  d.appendChild(card);
+  const hold = el('div', '', ''); d.appendChild(hold);
+  hold.appendChild(el('p', 'ed-note', 'Loading the other answers...'));
+  const res = await dvAdm('admin_dive_answers', { p_question: it.question_id });
+  if (!res.ok || edDvQueue[0] !== it) return;
+  hold.innerHTML = '';
+  const others = (Array.isArray(res.data) ? res.data : []).filter(a => a.id !== it.id);
+  others.forEach(a => { a.d = dvDist(a.shown, it.shown); });
+  const good = others.filter(a => a.status === 'good').sort((x, y) => x.d - y.d || (x.rank - y.rank));
+  const rest = others.filter(a => a.status !== 'good');
+  let pick = null;
+
+  hold.appendChild(el('p', 'ed-note', 'If it is the same thing as one of these, tap that answer. It will get the same points. Closest matches are first.'));
+  const mergeBar = el('div', 'dv-bar2 hidden');
+  const mergeBtn = el('button', 'btn btn-main', ''); mergeBtn.type = 'button';
+  mergeBar.appendChild(mergeBtn);
+  hold.appendChild(mergeBar);
+  const list = el('div', 'dv-rv-list');
+  good.forEach(a => {
+    const row = el('button', 'dv-rv-opt' + (a.d <= Math.max(2, Math.floor(it.shown.length / 3)) ? ' close' : ''));
+    row.type = 'button';
+    row.append(el('i', 'rk' + a.rank, String(a.rank)), el('b', '', a.shown), el('small', '', DV_RANK_NAMES[a.rank]));
+    row.addEventListener('click', () => {
+      pick = a;
+      list.querySelectorAll('.dv-rv-opt').forEach(x => x.classList.toggle('on', x === row));
+      mergeBtn.textContent = 'Same as "' + a.shown + '" (rank ' + a.rank + ')';
+      mergeBar.classList.remove('hidden');
+    });
+    list.appendChild(row);
+  });
+  hold.appendChild(list);
+  if (rest.length) hold.appendChild(el('p', 'ed-note', 'Not ranked yet: ' + rest.map(a => a.shown + (a.status === 'bad' ? ' (bad)' : '')).join(', ')));
+
+  const done = async (fn, args, okText) => {
+    const r = await dvAdm(fn, args);
+    if (!r.ok) return;
+    edDvQueue.shift();
+    dvSay(okText);
+    edDvReviewShow();
+  };
+  mergeBtn.addEventListener('click', () => pick && done('admin_dive_merge', { p_from: it.id, p_into: pick.id }, 'Merged.'));
+
+  hold.appendChild(el('p', 'ed-note', 'Or give it its own rank:'));
+  const ranks = el('div', 'dv-a-btns');
+  for (let r = 1; r <= 5; r++) {
+    const b = el('button', '', r + ' ' + DV_RANK_NAMES[r]); b.type = 'button';
+    b.addEventListener('click', () => done('admin_dive_set', { p_id: it.id, p_status: 'good', p_rank: r }, 'Ranked ' + r + '.'));
+    ranks.appendChild(b);
+  }
+  const bad = el('button', '', 'Bad'); bad.type = 'button';
+  bad.addEventListener('click', () => done('admin_dive_set', { p_id: it.id, p_status: 'bad', p_rank: null }, 'Marked bad.'));
+  const skip = el('button', '', 'Skip'); skip.type = 'button';
+  skip.addEventListener('click', () => { edDvQueue.push(edDvQueue.shift()); edDvReviewShow(); });
+  ranks.append(bad, skip);
+  hold.appendChild(ranks);
+}
+
 async function edDvAddQ() {
   const inp = $('#edDvNewQ');
   if (!inp.value.trim()) return;
@@ -15789,6 +15929,7 @@ async function edScanCounts() {
 
 function initScan() {
   $('#edDvAddQ').addEventListener('click', edDvAddQ);
+  $('#edDvReview').addEventListener('click', edDvReview);
   $('#edDvExport').addEventListener('click', edDvExport);
   $('#edScanFilters').addEventListener('click', e => {
     const b = e.target.closest('button[data-st]');
