@@ -13663,6 +13663,22 @@ function initEditor() {
     const b = e.target.closest('button');
     if (b) edTab(b.dataset.tab);
   });
+
+  // the manager is hidden: open it with #editor or by tapping the menu title five times
+  let taps = 0;
+  let tapTimer = null;
+  $('.hub-title').addEventListener('click', () => {
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { taps = 0; }, 1500);
+    if (taps >= 5) {
+      taps = 0;
+      showApp('editor');
+    }
+  });
+  const fromHash = () => { if (location.hash === '#editor') showApp('editor'); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 }
 
 
