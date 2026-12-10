@@ -1961,6 +1961,66 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-total { font-family: Georgia, serif; font-size: 3.4rem; font-weight: 900; text-shadow: 0 0 30px rgba(108,212,255,0.7); }
 .dv-main.calm *, .dv-main.calm *::before, .dv-main.calm *::after { animation: none !important; transition-duration: 0.01s !important; }
 .dv-ask { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+/* deep dive: zones, glass question card, ring timer, big reveal */
+.dv-vig { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0, 4, 14, 0.85) 100%); opacity: calc(0.1 + var(--dv-f, 0) * 0.9); transition: opacity 1.4s; }
+.dv-beam { position: absolute; left: 50%; top: -6%; width: 150%; height: 80%; margin-left: -75%; pointer-events: none; z-index: 1; background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(180, 240, 255, 0.18) 20deg, transparent 40deg); opacity: calc(var(--dv-f, 0) * 1.4); mix-blend-mode: screen; animation: dvBeam 7s ease-in-out infinite alternate; transition: opacity 1.4s; }
+@keyframes dvBeam { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.dv-zone { position: absolute; z-index: 4; left: 12px; top: 10px; display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 99px; background: rgba(0, 8, 24, 0.5); backdrop-filter: blur(6px); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+.dv-zone i { width: 8px; height: 8px; border-radius: 50%; background: var(--zc, #7fe3ff); box-shadow: 0 0 10px var(--zc, #7fe3ff); }
+.dv-zone.swap { animation: dvZoneSwap 0.8s ease; }
+@keyframes dvZoneSwap { 30% { transform: scale(1.18); box-shadow: 0 0 0 1px var(--zc), 0 0 22px var(--zc); } }
+.dv-m-zones { position: absolute; inset: 0; border-radius: 99px; opacity: 0.4; }
+.dv-banner { position: absolute; z-index: 8; left: 0; right: 0; top: 24%; text-align: center; pointer-events: none; animation: dvBanner 2.8s ease forwards; }
+.dv-banner small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+.dv-banner b { display: block; margin-top: 4px; font-family: Georgia, serif; font-size: 2.3rem; line-height: 1.1; color: #fff; text-shadow: 0 0 26px var(--zc), 0 0 60px var(--zc); }
+.dv-banner::before, .dv-banner::after { content: ''; display: block; height: 2px; margin: 10px auto; width: 0; background: linear-gradient(90deg, transparent, var(--zc), transparent); animation: dvLine 1.2s 0.2s ease forwards; }
+@keyframes dvLine { to { width: 80%; } }
+@keyframes dvBanner { 0% { opacity: 0; letter-spacing: 0.3em; transform: scale(1.25); filter: blur(8px); } 14% { opacity: 1; letter-spacing: 0; transform: none; filter: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.dv-sonar { position: absolute; z-index: 1; left: 50%; top: 42%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 2px solid var(--zc, #7fe3ff); pointer-events: none; opacity: 0; animation: dvSonar 2s ease-out; }
+@keyframes dvSonar { from { transform: scale(0.2); opacity: 0.7; } to { transform: scale(7); opacity: 0; } }
+.dv-glow { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--gc); box-shadow: 0 0 12px 4px var(--gc); opacity: 0; animation: dvGlow2 3s ease-in-out infinite; }
+@keyframes dvGlow2 { 50% { opacity: clamp(0, calc((var(--dv-f, 0) - 0.3) * 1.8), 0.9); transform: translateY(-14px) scale(1.4); } }
+.dv-burst { border-color: var(--bc, rgba(255, 255, 255, 0.8)); box-shadow: 0 0 10px var(--bc, transparent); }
+.dv-qcard { position: relative; width: 100%; padding: 22px 16px; border-radius: 22px; overflow: hidden; background: rgba(0, 20, 50, 0.45); backdrop-filter: blur(8px); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); animation: dvIn 0.5s backwards, dvFloat2 5s ease-in-out 0.6s infinite; }
+.dv-qcard::before { content: ''; position: absolute; inset: -80%; background: conic-gradient(from 0deg, transparent 0 62%, var(--zc, #7fe3ff) 82%, transparent 100%); animation: dvSpin 4s linear infinite; }
+.dv-qcard::after { content: ''; position: absolute; inset: 2px; border-radius: 20px; background: linear-gradient(180deg, rgba(4, 30, 66, 0.92), rgba(2, 16, 40, 0.94)); }
+.dv-qtext { position: relative; z-index: 1; }
+.dv-w { display: inline-block; animation: dvWord 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+@keyframes dvWord { from { opacity: 0; transform: translateY(20px) scale(0.6) rotate(-6deg); filter: blur(5px); } }
+@keyframes dvSpin { to { transform: rotate(360deg); } }
+@keyframes dvFloat2 { 50% { transform: translateY(-5px); } }
+.dv-count { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; }
+.dv-ring { position: relative; width: 40px; height: 40px; }
+.dv-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dv-ring circle { fill: none; stroke-width: 3.4; }
+.dv-ring .bg { stroke: rgba(255, 255, 255, 0.18); }
+.dv-ring .fg { stroke: #5cf0c0; stroke-linecap: round; stroke-dasharray: 94.2; stroke-dashoffset: 0; filter: drop-shadow(0 0 4px #5cf0c0); }
+.dv-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; }
+.dv-ring.low .fg { stroke: #ff5d6c; filter: drop-shadow(0 0 5px #ff5d6c); }
+.dv-ring.low { animation: dvTick 0.5s ease-in-out infinite alternate; }
+@keyframes dvTick { to { transform: scale(1.18); } }
+.dv-in:focus { animation: dvBreathe 2.4s ease-in-out infinite; }
+.dv-main .btn-main:not(:disabled) { position: relative; overflow: hidden; }
+.dv-main .btn-main:not(:disabled)::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: skewX(-20deg); animation: dvShine 3s ease-in-out infinite; }
+@keyframes dvShine { 0%, 60% { left: -60%; } 100% { left: 140%; } }
+.dv-title { background: linear-gradient(90deg, #fff 20%, #7fe3ff 40%, #fff 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; animation: dvTitleIn 0.7s, dvShimmer 4s linear 0.8s infinite; }
+@keyframes dvShimmer { to { background-position: -200% 0; } }
+.dv-reveal > *:not(.dv-r-fx) { position: relative; z-index: 1; }
+.dv-r-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.dv-r-fx i { position: absolute; display: block; }
+.dv-r-fx .flash { inset: 0; background: radial-gradient(circle at 50% 40%, var(--rc), transparent 65%); opacity: 0; animation: dvFlash 0.9s ease-out; }
+@keyframes dvFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+.dv-r-fx .rays { left: 50%; top: 40%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc) 55%, transparent) 0 6deg, transparent 6deg 20deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 38%); mask: radial-gradient(circle, #000 0, transparent 38%); opacity: 0.35; animation: dvSpin 14s linear infinite, dvFade 0.6s; }
+.dv-reveal.big .dv-r-fx .rays { opacity: 0.7; }
+.dv-reveal:not(.big) .dv-r-fx .rays { opacity: 0.16; }
+.dv-r-fx .wave { left: 50%; top: 40%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid var(--rc); box-shadow: 0 0 30px var(--rc), inset 0 0 30px var(--rc); animation: dvWave 1s ease-out; }
+@keyframes dvWave { from { transform: scale(0.2); opacity: 1; } to { transform: scale(8); opacity: 0; } }
+.dv-r-fx .spark { left: 50%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px var(--rc); animation: dvSpark 1s ease-out forwards; }
+@keyframes dvSpark { from { transform: translate(0, 0) scale(1.4); opacity: 1; } to { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; } }
+.dv-r-num { text-shadow: 0 0 40px var(--rc), 0 0 90px var(--rc); }
+.dv-rankt { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #ffe27a; text-shadow: 0 0 18px rgba(255, 210, 90, 0.7); animation: dvIn 0.6s 0.5s backwards, dvShimmer2 2.4s ease-in-out 1s infinite; }
+@keyframes dvShimmer2 { 50% { text-shadow: 0 0 30px rgba(255, 226, 122, 1); letter-spacing: 0.26em; } }
 .dv-ask .btn { width: 100%; flex: none; height: 50px; }
 .dv-ok { font-size: 1.05rem; font-weight: 800; color: #5cf0c0; }
 .tr-main { width: 100%; max-width: 520px; margin: 0 auto; padding: 6px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-y: auto; height: calc(100vh - 51px - var(--dock)); }
@@ -2427,6 +2487,15 @@ h1.ed-title { font-size: 1.7rem; }
 .lb-list li.idle .sc { color: rgba(255, 255, 255, 0.7); font-weight: 600; }
 .lb-list li.idle .lb-av { filter: grayscale(1); }
 .lb-list li.idle.me { opacity: 1; }
+.lb-you { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 10px; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--key-bg, rgba(255, 255, 255, 0.12)); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.lb-you-rk { min-width: 34px; font-weight: 800; font-size: 1.05rem; }
+.lb-you-tx { flex: 1; min-width: 0; font-size: 0.85rem; opacity: 0.85; }
+.lb-you .sc { font-weight: 700; white-space: nowrap; }
+.lb-find { width: 100%; box-sizing: border-box; margin: 4px 0 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(128, 128, 128, 0.35); background: transparent; color: inherit; font: inherit; font-size: 0.9rem; }
+.lb-list li { position: relative; }
+.lb-list li.win::after { content: ''; position: absolute; left: 10px; bottom: 2px; height: 3px; width: calc((100% - 20px) * var(--p, 0)); max-width: calc(100% - 20px); border-radius: 2px; background: rgba(255, 255, 255, 0.45); pointer-events: none; }
+.lb-list li.ping { animation: lbping 0.9s ease-out; }
+@keyframes lbping { 0% { transform: scale(1.04); } 100% { transform: scale(1); } }
 .lv-grid button.lost { background: var(--lose); color: #fff; }
 .lv-grid button.done:disabled, .lv-grid button.lost:disabled { opacity: 0.75; cursor: default; }
 /* ---------- login, profiles ---------- */
@@ -4169,6 +4238,9 @@ h1.hub-title { letter-spacing: 0.01em; }
   </header>
   <main class="dv-main" id="dvMain">
     <div class="dv-dark" id="dvDark"></div>
+    <div class="dv-beam"></div>
+    <div class="dv-vig"></div>
+    <div class="dv-zone" id="dvZone"><i></i><span>Sunlight Zone</span></div>
     <div class="dv-rays" id="dvRays"></div>
     <div class="dv-caustics"></div>
     <div class="dv-life" id="dvLife"></div>
@@ -12231,7 +12303,48 @@ function dvSetTotal(m, bump) {
 }
 function dvClearTimer() { if (dvTimer) { cancelAnimationFrame(dvTimer); dvTimer = null; } }
 
+// the layers of the ocean, by depth in metres
+const DV_ZONES = [
+  { at: 0, name: 'Sunlight Zone', color: '#7fe3ff' },
+  { at: 140, name: 'Twilight Zone', color: '#5b8cff' },
+  { at: 280, name: 'Midnight Zone', color: '#9a63ff' },
+  { at: 420, name: 'The Abyss', color: '#e24bff' },
+  { at: 560, name: 'The Trench', color: '#ff4d8d' }
+];
+let dvZoneI = 0;
+const dvZoneAt = m => DV_ZONES.reduce((k, z, i) => (m >= z.at ? i : k), 0);
+
+function dvBanner(zone) {
+  if (reduceMotion) return;
+  const b = el('div', 'dv-banner');
+  b.style.setProperty('--zc', zone.color);
+  b.append(el('small', '', 'Now entering'), el('b', '', zone.name));
+  dvMain.appendChild(b);
+  play('flip');
+  setTimeout(() => b.remove(), 2800);
+}
+
+// a ring that spreads out from the middle, like a sonar ping
+function dvPing() {
+  if (reduceMotion) return;
+  for (let i = 0; i < 2; i++) {
+    const p = el('div', 'dv-sonar');
+    p.style.animationDelay = i * 0.35 + 's';
+    dvMain.appendChild(p);
+    setTimeout(() => p.remove(), 2200);
+  }
+}
+
 function dvMeter(m, hit) {
+  const zi = dvZoneAt(m), zone = DV_ZONES[zi];
+  dvMain.style.setProperty('--zc', zone.color);
+  const zl = $('#dvZone');
+  zl.querySelector('span').textContent = zone.name;
+  if (zi !== dvZoneI) {
+    if (hit && zi > dvZoneI) setTimeout(() => { if (activeApp === 'dive') dvBanner(zone); }, 1500);
+    zl.classList.remove('swap'); void zl.offsetWidth; zl.classList.add('swap');
+    dvZoneI = zi;
+  }
   const f = Math.max(0, Math.min(1, m / DV_SCALE));
   $('#dvMFill').style.height = f * 100 + '%';
   const dv = $('#dvMDiver');
@@ -12268,6 +12381,11 @@ function dvLife() {
     j.innerHTML = DV_ART.jelly; box.appendChild(j);
   }
   for (let i = 0; i < 2; i++) add('angler', 'angler', 90, 62 + i * 14, 46 + i * 10, i * 18, i === 1);
+  for (let i = 0; i < 16; i++) {
+    const g = el('span', 'dv-glow');
+    g.style.cssText = 'left:' + Math.random() * 96 + '%;top:' + (20 + Math.random() * 70) + '%;animation-duration:' + (2.5 + Math.random() * 3) + 's;animation-delay:-' + Math.random() * 5 + 's;--gc:' + ['#5cf0ff', '#b46bff', '#ff6bd5', '#6bffb4'][i % 4];
+    box.appendChild(g);
+  }
   for (let i = 0; i < 26; i++) {
     const pl = el('span', 'dv-plankton');
     pl.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;animation-duration:' + (6 + Math.random() * 8) + 's;animation-delay:-' + Math.random() * 10 + 's';
@@ -12278,12 +12396,13 @@ function dvLife() {
     kelp.appendChild(k);
   }
 }
-function dvBurst(n) {
+function dvBurst(n, color) {
   if (reduceMotion) return;
   const dv = $('#dvMDiver').getBoundingClientRect(), host = dvMain.getBoundingClientRect();
   for (let i = 0; i < n; i++) {
     const b = el('span', 'dv-burst'), size = 6 + Math.random() * 14;
     b.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (dv.left - host.left + 10) + 'px;top:' + (dv.top - host.top + 10) + 'px;--bx:' + (-40 - Math.random() * 160) + 'px;--by:' + (-30 - Math.random() * 140) + 'px';
+    if (color) b.style.setProperty('--bc', color);
     dvMain.appendChild(b);
     setTimeout(() => b.remove(), 1500);
   }
@@ -12337,7 +12456,18 @@ function dvShow() {
   dvStage.innerHTML = '';
   const count = el('div', 'dv-count', 'Question ' + (dvIdx + 1) + ' of ' + dvQueue.length);
   const bar = el('div', 'dv-bar'); const fill = el('i'); bar.appendChild(fill);
-  const prompt = el('div', 'dv-big', q.prompt);
+  const prompt = el('div', 'dv-qcard');
+  const words = el('div', 'dv-big dv-qtext');
+  q.prompt.split(' ').forEach((w, i) => {
+    const sp = el('span', 'dv-w', w);
+    sp.style.animationDelay = 0.12 + i * 0.09 + 's';
+    words.append(sp, document.createTextNode(' '));
+  });
+  prompt.appendChild(words);
+  const ring = el('div', 'dv-ring');
+  ring.innerHTML = '<svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15"/></svg><b>' + DV_SECONDS + '</b>';
+  const ringFg = ring.querySelector('.fg'), ringNum = ring.querySelector('b');
+  count.appendChild(ring);
   const input = el('input', 'dv-in');
   input.type = 'text'; input.maxLength = 40; input.placeholder = 'Your answer';
   input.autocomplete = 'off'; input.autocapitalize = 'words'; input.spellcheck = false;
@@ -12349,6 +12479,7 @@ function dvShow() {
   const msg = el('div', 'dv-sub', '');
   dvStage.append(count, bar, prompt, input, row, msg);
   setTimeout(() => input.focus(), 120);
+  dvPing();
   let finished = false;
   const next = () => { if (finished) return; finished = true; dvClearTimer(); dvRound.push(null); dvIdx++; dvShow(); };
   let asking = false, lastNow = 0;
@@ -12410,6 +12541,9 @@ function dvShow() {
     const left = Math.max(0, dvEnd - now);
     fill.style.transform = 'scaleX(' + (left / (DV_SECONDS * 1000)) + ')';
     fill.classList.toggle('low', left < 6000);
+    ringFg.style.strokeDashoffset = String(94.2 * (1 - left / (DV_SECONDS * 1000)));
+    ringNum.textContent = String(Math.ceil(left / 1000));
+    ring.classList.toggle('low', left < 6000);
     if (left <= 0) { if (input.value.trim() && !dvBusy) submit(undefined, true); else next(); return; }
     dvTimer = requestAnimationFrame(tick);
   };
@@ -12424,7 +12558,15 @@ function dvResult(rank, shown) {
   const color = rank ? DV_COLORS[rank] : '#cfd8ff';
   dvReveal.style.setProperty('--rc', color);
   dvReveal.innerHTML = '';
-  dvReveal.append(
+  dvReveal.classList.toggle('big', rank >= 4);
+  const fx = el('div', 'dv-r-fx');
+  fx.append(el('i', 'flash'), el('i', 'rays'), el('i', 'wave'));
+  for (let i = 0; i < 14; i++) {
+    const sp = el('i', 'spark'), a = (i / 14) * Math.PI * 2, r = 110 + Math.random() * 120;
+    sp.style.cssText = '--sx:' + Math.cos(a) * r + 'px;--sy:' + Math.sin(a) * r + 'px;animation-delay:' + Math.random() * 0.15 + 's';
+    fx.appendChild(sp);
+  }
+  dvReveal.append(fx,
     el('div', 'dv-r-label', rank ? 'Your answer is rank' : 'Brand new answer'),
     el('div', 'dv-r-num', rank ? String(rank) : '?'),
     el('div', 'dv-r-name', rank ? DV_RANKS[rank] : 'Uncharted'),
@@ -12434,7 +12576,7 @@ function dvResult(rank, shown) {
   );
   dvReveal.classList.remove('hidden');
   dvReveal.style.animation = 'none'; void dvReveal.offsetWidth; dvReveal.style.animation = '';
-  setTimeout(() => { dvMeter(dvM, true); dvBurst(8 + gain / 6); }, 350);
+  setTimeout(() => { dvMeter(dvM, true); dvBurst(8 + gain / 6, color); }, 350);
   if (rank >= 4 && !reduceMotion) { dvMain.classList.remove('shake'); void dvMain.offsetWidth; dvMain.classList.add('shake'); }
   play(rank >= 5 ? 'win' : rank >= 3 ? 'flip' : 'key');
   if (rank === 5) launchConfetti();
@@ -12451,6 +12593,8 @@ function dvFinish() {
   dvStage.append(el('div', 'dv-count', 'Dive complete'));
   const total = el('div', 'dv-total', '0 m');
   dvStage.appendChild(total);
+  const title = dvM >= 450 ? 'Trench Legend' : dvM >= 330 ? 'Abyss Walker' : dvM >= 220 ? 'Deep Sea Diver' : dvM >= 110 ? 'Reef Explorer' : 'Shallow Swimmer';
+  dvStage.appendChild(el('div', 'dv-rankt', title));
   dvStage.appendChild(el('div', 'dv-sub', got.length ? 'You dove ' + dvM + ' m this round. Your total is ' + dvDepthM() + ' m.' : 'No answers saved this round.'));
   const chips = el('div', 'dv-chips');
   dvRound.forEach((r, i) => {
@@ -12485,6 +12629,12 @@ function enterDive() {
 
 function initDive() {
   dvMain.classList.toggle('calm', reduceMotion);
+  const zones = el('div', 'dv-m-zones');
+  zones.style.background = 'linear-gradient(180deg, ' + DV_ZONES.map((z, i) => {
+    const a = (z.at / DV_SCALE) * 100, b = ((DV_ZONES[i + 1] ? DV_ZONES[i + 1].at : DV_SCALE) / DV_SCALE) * 100;
+    return z.color + ' ' + a + '%, ' + z.color + ' ' + b + '%';
+  }).join(', ') + ')';
+  $('.dv-m-track').prepend(zones);
   dvBubbles();
   dvLife();
   $('#dvDepth').textContent = dvDepthM() + ' m';
@@ -13013,6 +13163,28 @@ function boardHtml(ctx, rows) {
       pfPaint(av, r.name, r.pfp || null);
       return [li, av];
     };
+    // where you stand, with a button to jump to your row
+    const myIdx = me.name ? rows.findIndex(r => r.name.toLowerCase() === me.name.toLowerCase()) : -1;
+    if (myIdx >= 0) {
+      const mr = rows[myIdx];
+      const ranked = ctx ? mr.won !== false : mr.beaten > 0;
+      const card = el('button', 'lb-you');
+      card.type = 'button';
+      card.append(
+        el('span', 'lb-you-rk', ranked ? '#' + (myIdx + 1) : 'NR'),
+        el('span', 'lb-you-tx', 'You' + (ranked ? ' · ' + rows.length + ' players' : ' · not ranked yet')),
+        el('span', 'sc', scoreOf(mr))
+      );
+      card.addEventListener('click', () => {
+        const mine = card.parentNode && card.parentNode.querySelector('li.me');
+        if (!mine) return;
+        mine.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+        mine.classList.remove('ping');
+        void mine.offsetWidth;
+        mine.classList.add('ping');
+      });
+      frag.appendChild(card);
+    }
     const podium = rows.length >= 3 && rows.slice(0, 3).every(r => ctx ? r.won !== false : r.beaten > 0);
     const first = podium ? 3 : 0;
     if (podium) {
@@ -13038,9 +13210,32 @@ function boardHtml(ctx, rows) {
       nm.append(av, el('span', 'nm-t', r.name));
       if (r.badge) nm.appendChild(tnBadgeEl(r.badge));
       li.append(el('span', 'rk', !ctx && !r.beaten ? 'NR' : String(i + 1)), nm, el('span', 'sc', scoreOf(r)));
+      if (!ctx && r.beaten) li.style.setProperty('--p', Math.max(0.04, r.beaten / rows[0].beaten).toFixed(3));
       list.appendChild(li);
     });
-    frag.appendChild(list);
+    if (rows.length > 8) {
+      const find = el('input', 'lb-find');
+      find.type = 'search';
+      find.placeholder = 'Find a player';
+      find.autocomplete = 'off';
+      find.setAttribute('aria-label', 'Find a player');
+      find.addEventListener('input', () => {
+        const q = find.value.trim().toLowerCase();
+        let shown = 0;
+        list.querySelectorAll('li').forEach(li => {
+          const hit = !q || li.dataset.name.toLowerCase().includes(q);
+          li.classList.toggle('hidden', !hit);
+          if (hit) shown++;
+        });
+        empty.classList.toggle('hidden', shown > 0 || !q);
+      });
+      const empty = el('div', 'lb-empty hidden', 'No one with that name.');
+      frag.appendChild(find);
+      frag.appendChild(list);
+      frag.appendChild(empty);
+    } else {
+      frag.appendChild(list);
+    }
   }
   return frag;
 }
