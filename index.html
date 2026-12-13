@@ -1932,7 +1932,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 @keyframes dvQuake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(6px, -3px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, -2px); } }
 .dv-stage { perspective: 800px; }
 .dv-stage > .dv-big { animation-name: dvTitleIn; animation-duration: 0.7s; }
-@keyframes dvTitleIn { from { opacity: 0; transform: translateY(26px) rotateX(35deg) scale(0.92); filter: blur(6px); } }
+@keyframes dvTitleIn { from { opacity: 0; transform: translateY(26px) rotateX(35deg) scale(0.92); } }
 .dv-input-glow { animation: dvIn 0.5s backwards, dvBreathe 3s ease-in-out 0.6s infinite; }
 @keyframes dvBreathe { 50% { box-shadow: 0 0 0 3px rgba(92, 240, 192, 0.12); } }
 .dv-bubbles span { position: absolute; bottom: -20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); animation: dvRise linear infinite; }
@@ -1940,7 +1940,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-stage { position: relative; z-index: 2; height: 100%; max-width: 520px; margin: 0 auto; padding: 22px 76px 24px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; overflow-y: auto; }
 .dv-stage > * { animation: dvIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .dv-stage > *:nth-child(2) { animation-delay: 0.06s; } .dv-stage > *:nth-child(3) { animation-delay: 0.12s; } .dv-stage > *:nth-child(4) { animation-delay: 0.18s; } .dv-stage > *:nth-child(5) { animation-delay: 0.24s; }
-@keyframes dvIn { from { opacity: 0; transform: translateY(22px) scale(0.96); filter: blur(4px); } }
+@keyframes dvIn { from { opacity: 0; transform: translateY(22px) scale(0.96); } }
 .dv-big { font-family: Georgia, 'Times New Roman', serif; font-size: 1.7rem; font-weight: 700; line-height: 1.2; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
 .dv-title { font-size: 2.1rem; }
 .dv-sub { color: rgba(255,255,255,0.82); font-size: 0.92rem; max-width: 360px; line-height: 1.4; min-height: 1.2em; }
@@ -1957,7 +1957,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-row { display: flex; gap: 8px; width: 100%; }
 .dv-stage { justify-content: safe center; padding-bottom: 84px; }
 .dv-stage > * { flex-shrink: 0; }
-@keyframes dvSink { to { opacity: 0; transform: translateY(46px) scale(0.94); filter: blur(5px); } }
+@keyframes dvSink { to { opacity: 0; transform: translateY(46px) scale(0.94); } }
 .dv-stage.sink > * { animation: dvSink 0.38s cubic-bezier(0.5, 0, 0.9, 0.4) forwards; }
 .dv-speed { position: absolute; top: 100%; z-index: 3; width: 2px; border-radius: 2px; pointer-events: none; background: linear-gradient(0deg, transparent, rgba(255, 255, 255, 0.75), transparent); animation: dvSpeed 0.8s ease-in forwards; }
 @keyframes dvSpeed { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-130vh); opacity: 0; } }
@@ -1968,16 +1968,17 @@ h1.tr-h1 { font-size: 1.6rem; }
 @keyframes dvPanic { 50% { opacity: 1; } }
 .dv-title.dv-letters { background: none; -webkit-text-fill-color: #fff; color: #fff; animation: dvTitleIn 0.7s; }
 .dv-letters span { display: inline-block; animation: dvLetter 2.4s ease-in-out infinite; }
-@keyframes dvLetter { 0%, 100% { transform: translateY(0); text-shadow: 0 0 0 transparent; } 50% { transform: translateY(-6px); text-shadow: 0 0 18px rgba(127, 227, 255, 0.95); } }
+@keyframes dvLetter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.dv-letters span { text-shadow: 0 0 14px rgba(127, 227, 255, 0.7); }
 .dv-pips { display: flex; gap: 8px; margin: 6px 0 2px; }
 .dv-pips i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3); }
 .dv-pips i.on { background: radial-gradient(circle at 35% 30%, #fff, var(--rc) 55%); box-shadow: 0 0 14px 2px var(--rc); animation: dvPip 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) backwards; }
 @keyframes dvPip { from { transform: scale(0); } }
-.dv-r-fx .pearl { top: -20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--rc) 60%); box-shadow: 0 0 12px var(--rc); animation: dvPearl 2s ease-in forwards; opacity: 0; }
+.dv-r-fx .pearl { top: -20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--rc) 60%); animation: dvPearl 2s ease-in forwards; opacity: 0; }
 @keyframes dvPearl { 10% { opacity: 1; } to { transform: translateY(105vh) rotate(180deg); opacity: 0.9; } }
 @keyframes dvFlame { from { filter: brightness(1); transform: scale(1); } to { filter: brightness(1.25); transform: scale(1.07); } }
 .dv-streak { animation: dvPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1), dvFlame 0.7s ease-in-out 0.5s infinite alternate; }
-@keyframes dvCardIn { from { opacity: 0; transform: translateY(70px) rotateX(-65deg) scale(0.85); filter: blur(6px); } 60% { filter: blur(0); } }
+@keyframes dvCardIn { from { opacity: 0; transform: translateY(70px) rotateX(-65deg) scale(0.85); } 60% { filter: blur(0); } }
 .dv-plunge { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; animation: dvPlungeOut 1.9s cubic-bezier(0.5, 0, 0.6, 1) forwards; }
 .dv-plunge > i { position: absolute; left: 0; right: 0; top: 0; bottom: 11%; background: linear-gradient(180deg, rgba(235, 250, 255, 0.95), rgba(150, 220, 255, 0.85) 70%, rgba(80, 180, 240, 0.6)); }
 .dv-plunge > svg { position: absolute; left: 0; width: 100%; bottom: 0; height: 11%; fill: rgba(80, 180, 240, 0.6); animation: dvWaveX 1.2s linear infinite; }
@@ -1985,7 +1986,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 @keyframes dvPlungeOut { 0% { transform: translateY(0); opacity: 1; } 55% { opacity: 1; } 100% { transform: translateY(100%); opacity: 0; } }
 .dv-plunge span { position: absolute; bottom: 0; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.25); animation: dvRise 2s ease-out backwards; }
 .dv-r-fx .cameo { top: 0; opacity: 0; color: var(--rc); animation: dvCameo 2.6s ease-in-out forwards; will-change: transform; }
-.dv-r-fx .cameo svg { display: block; width: 100%; height: auto; fill: currentColor; filter: drop-shadow(0 0 14px var(--rc)); transform: scaleX(var(--cd, 1)); }
+.dv-r-fx .cameo svg { display: block; width: 100%; height: auto; fill: currentColor; transform: scaleX(var(--cd, 1)); }
 @keyframes dvCameo { 0% { transform: translateX(calc(var(--cd, 1) * -60vw)); opacity: 0; } 15% { opacity: 0.5; } 85% { opacity: 0.5; } 100% { transform: translateX(calc(var(--cd, 1) * 130vw)); opacity: 0; } }
 .dv-r-fx .cameo.up { animation: dvCameoUp 2.6s ease-out forwards; }
 @keyframes dvCameoUp { 0% { transform: translateY(40vh); opacity: 0; } 20% { opacity: 0.55; } 100% { transform: translateY(-60vh); opacity: 0; } }
@@ -1995,13 +1996,16 @@ h1.tr-h1 { font-size: 1.6rem; }
 @keyframes dvLetterIn { from { opacity: 0; transform: translateY(24px) scale(0.4) rotate(-12deg); } }
 .dv-ring.crit { animation: dvRingShake 0.22s linear infinite; }
 @keyframes dvRingShake { 25% { transform: translate(2px, -1px) scale(1.06); } 75% { transform: translate(-2px, 1px) scale(1.06); } }
+.dv-main.still .dv-life *, .dv-main.still .dv-bubbles *, .dv-main.still .dv-kelp *, .dv-main.still .dv-beam, .dv-main.still .dv-caustics, .dv-main.still .dv-rays { animation-play-state: paused !important; }
+.dv-main.lite .dv-life, .dv-main.lite .dv-caustics, .dv-main.lite .dv-beam, .dv-main.lite .dv-rays, .dv-main.lite .dv-qcard::before { display: none; }
+.dv-main.lite .dv-qcard { box-shadow: inset 0 0 0 2px var(--zc, #7fe3ff), 0 10px 24px rgba(0, 0, 0, 0.35); }
 .dv-aids { display: flex; gap: 8px; justify-content: center; }
 .dv-aid { border: 0; padding: 7px 12px; border-radius: 99px; font-weight: 700; font-size: 0.78rem; color: #fff; background: rgba(255, 255, 255, 0.16); cursor: pointer; }
 .dv-aid:disabled { opacity: 0.35; cursor: default; }
 .dv-newbest.dv-daily { background: linear-gradient(90deg, #1aa87a, #2f7bff); text-transform: none; letter-spacing: 0.02em; }
 .dv-streak { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 99px; color: #2b1300; background: linear-gradient(180deg, #ffd35a, #ff8a2b); box-shadow: 0 0 14px rgba(255, 150, 50, 0.7); animation: dvPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
 .dv-r-streak { font-weight: 800; color: #ffcf6a; text-shadow: 0 0 14px rgba(255, 150, 50, 0.8); }
-.dv-prog { width: 100%; max-width: 320px; padding: 12px 14px; border-radius: 16px; background: rgba(0, 20, 50, 0.42); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22); backdrop-filter: blur(6px); }
+.dv-prog { width: 100%; max-width: 320px; padding: 12px 14px; border-radius: 16px; background: rgba(0, 20, 50, 0.42); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22); }
 .dv-prog-t { font-weight: 900; font-size: 1.05rem; color: #ffe27a; }
 .dv-prog-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); margin: 8px 0 6px; overflow: hidden; }
 .dv-prog-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #6cd4ff, #9a63ff); }
@@ -2040,7 +2044,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-m-diver b { position: absolute; right: 34px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: rgba(0,0,0,0.55); padding: 3px 7px; border-radius: 8px; font-size: 0.72rem; }
 .dv-m-diver.hit i { animation: dvDiverHit 0.7s ease 1.2s; }
 @keyframes dvDiverHit { 40% { transform: scale(1.5); } }
-.dv-reveal { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: rgba(0, 6, 20, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: dvFade 0.25s; cursor: pointer; padding-right: 60px; }
+.dv-reveal { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: rgba(0, 6, 20, 0.86); animation: dvFade 0.25s; cursor: pointer; padding-right: 60px; }
 .dv-reveal.hidden { display: none; }
 @keyframes dvFade { from { opacity: 0; } }
 .dv-r-label { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); font-weight: 800; animation: dvIn 0.4s backwards; }
@@ -2064,7 +2068,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-vig { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0, 4, 14, 0.85) 100%); opacity: calc(0.1 + var(--dv-f, 0) * 0.9); transition: opacity 1.4s; }
 .dv-beam { position: absolute; left: 50%; top: -6%; width: 150%; height: 80%; margin-left: -75%; pointer-events: none; z-index: 1; background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(180, 240, 255, 0.18) 20deg, transparent 40deg); opacity: calc(var(--dv-f, 0) * 1.4); mix-blend-mode: screen; animation: dvBeam 7s ease-in-out infinite alternate; transition: opacity 1.4s; }
 @keyframes dvBeam { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-.dv-zone { position: absolute; z-index: 4; left: 12px; top: 10px; display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 99px; background: rgba(0, 8, 24, 0.5); backdrop-filter: blur(6px); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+.dv-zone { position: absolute; z-index: 4; left: 12px; top: 10px; display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 99px; background: rgba(0, 8, 24, 0.5); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
 .dv-zone i { width: 8px; height: 8px; border-radius: 50%; background: var(--zc, #7fe3ff); box-shadow: 0 0 10px var(--zc, #7fe3ff); }
 .dv-zone.swap { animation: dvZoneSwap 0.8s ease; }
 @keyframes dvZoneSwap { 30% { transform: scale(1.18); box-shadow: 0 0 0 1px var(--zc), 0 0 22px var(--zc); } }
@@ -2081,7 +2085,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-glow { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--gc); box-shadow: 0 0 12px 4px var(--gc); opacity: 0; animation: dvGlow2 3s ease-in-out infinite; }
 @keyframes dvGlow2 { 50% { opacity: clamp(0, calc((var(--dv-f, 0) - 0.3) * 1.8), 0.9); transform: translateY(-14px) scale(1.4); } }
 .dv-burst { border-color: var(--bc, rgba(255, 255, 255, 0.8)); box-shadow: 0 0 10px var(--bc, transparent); }
-.dv-qcard { position: relative; width: 100%; padding: 22px 16px; border-radius: 22px; overflow: hidden; background: rgba(0, 20, 50, 0.45); backdrop-filter: blur(8px); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); transform-origin: 50% 100%; animation: dvCardIn 0.85s cubic-bezier(0.2, 0.9, 0.2, 1) backwards, dvFloat2 5s ease-in-out 0.6s infinite; }
+.dv-qcard { position: relative; width: 100%; padding: 22px 16px; border-radius: 22px; overflow: hidden; background: rgba(0, 20, 50, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); transform-origin: 50% 100%; animation: dvCardIn 0.85s cubic-bezier(0.2, 0.9, 0.2, 1) backwards, dvFloat2 5s ease-in-out 0.6s infinite; }
 .dv-qcard::before { content: ''; position: absolute; inset: -80%; background: conic-gradient(from 0deg, transparent 0 62%, var(--zc, #7fe3ff) 82%, transparent 100%); animation: dvSpin 4s linear infinite; }
 .dv-qcard::after { content: ''; position: absolute; inset: 2px; border-radius: 20px; background: linear-gradient(180deg, rgba(4, 30, 66, 0.92), rgba(2, 16, 40, 0.94)); }
 .dv-qtext { position: relative; z-index: 1; }
@@ -2110,11 +2114,11 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-r-fx i { position: absolute; display: block; }
 .dv-r-fx .flash { inset: 0; background: radial-gradient(circle at 50% 40%, var(--rc), transparent 65%); opacity: 0; animation: dvFlash 0.9s ease-out; }
 @keyframes dvFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
-.dv-r-fx .rays { left: 50%; top: 40%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc) 55%, transparent) 0 6deg, transparent 6deg 20deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 38%); mask: radial-gradient(circle, #000 0, transparent 38%); opacity: 0.35; animation: dvSpin 14s linear infinite, dvFade 0.6s; }
+.dv-r-fx .rays { left: 50%; top: 40%; width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax; will-change: transform; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc) 55%, transparent) 0 6deg, transparent 6deg 20deg); opacity: 0.35; animation: dvSpin 14s linear infinite, dvFade 0.6s; }
 .dv-reveal.big .dv-r-fx .rays { opacity: 0.7; }
 .dv-reveal:not(.big) .dv-r-fx .rays { opacity: 0.16; }
-.dv-r-fx .wave { left: 50%; top: 40%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid var(--rc); box-shadow: 0 0 30px var(--rc), inset 0 0 30px var(--rc); animation: dvWave 1s ease-out; }
-@keyframes dvWave { from { transform: scale(0.2); opacity: 1; } to { transform: scale(8); opacity: 0; } }
+.dv-r-fx .wave { left: 50%; top: 40%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid var(--rc); animation: dvWave 1s ease-out; }
+@keyframes dvWave { from { transform: scale(0.2); opacity: 1; } to { transform: scale(6); opacity: 0; } }
 .dv-r-fx .spark { left: 50%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px var(--rc); animation: dvSpark 1s ease-out forwards; }
 @keyframes dvSpark { from { transform: translate(0, 0) scale(1.4); opacity: 1; } to { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; } }
 .dv-r-num { text-shadow: 0 0 40px var(--rc), 0 0 90px var(--rc); }
@@ -12517,7 +12521,7 @@ function dvClearTimer() { if (dvTimer) { cancelAnimationFrame(dvTimer); dvTimer 
 // speed lines and a bubble surge when the diver drops
 function dvSurge(gain) {
   if (reduceMotion) return;
-  const n = Math.min(26, 8 + Math.round(gain / 8));
+  const n = Math.min(12, 5 + Math.round(gain / 20));
   for (let i = 0; i < n; i++) {
     const l = el('i', 'dv-speed'), h = 60 + Math.random() * 140;
     l.style.cssText = 'left:' + Math.random() * 92 + '%;height:' + h + 'px;animation-duration:' + (0.6 + Math.random() * 0.5) + 's;animation-delay:' + Math.random() * 0.25 + 's';
@@ -12623,7 +12627,7 @@ function dvLife() {
     c.innerHTML = DV_ART[kind];
     box.appendChild(c);
   };
-  for (let i = 0; i < 9; i++) add('fish', 'shallow', 26 + Math.random() * 30, 8 + Math.random() * 60, 22 + Math.random() * 22, Math.random() * 30, Math.random() < 0.5);
+  for (let i = 0; i < 5; i++) add('fish', 'shallow', 26 + Math.random() * 30, 8 + Math.random() * 60, 22 + Math.random() * 22, Math.random() * 30, Math.random() < 0.5);
   for (let i = 0; i < 2; i++) add('shark', 'deep', 150 + Math.random() * 60, 25 + Math.random() * 45, 38 + Math.random() * 14, Math.random() * 40, i === 1);
   add('whale', 'deep', 280, 55 + Math.random() * 25, 70, 20, Math.random() < 0.5);
   for (let i = 0; i < 3; i++) {
@@ -12631,18 +12635,18 @@ function dvLife() {
     j.innerHTML = DV_ART.jelly; box.appendChild(j);
   }
   for (let i = 0; i < 2; i++) add('angler', 'angler', 90, 62 + i * 14, 46 + i * 10, i * 18, i === 1);
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 8; i++) {
     const g = el('span', 'dv-glow');
     g.style.cssText = 'left:' + Math.random() * 96 + '%;top:' + (20 + Math.random() * 70) + '%;animation-duration:' + (2.5 + Math.random() * 3) + 's;animation-delay:-' + Math.random() * 5 + 's;--gc:' + ['#5cf0ff', '#b46bff', '#ff6bd5', '#6bffb4'][i % 4];
     box.appendChild(g);
   }
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 12; i++) {
     const pl = el('span', 'dv-plankton');
     pl.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;animation-duration:' + (6 + Math.random() * 8) + 's;animation-delay:-' + Math.random() * 10 + 's';
     box.appendChild(pl);
   }
-  for (let i = 0; i < 12; i++) {
-    const k = el('i'); k.style.cssText = 'left:' + (2 + i * 8.4) + '%;height:' + (50 + Math.random() * 70) + 'px;animation-delay:-' + Math.random() * 4 + 's;animation-duration:' + (3 + Math.random() * 3) + 's';
+  for (let i = 0; i < 8; i++) {
+    const k = el('i'); k.style.cssText = 'left:' + (2 + i * 12.6) + '%;height:' + (50 + Math.random() * 70) + 'px;animation-delay:-' + Math.random() * 4 + 's;animation-duration:' + (3 + Math.random() * 3) + 's';
     kelp.appendChild(k);
   }
 }
@@ -12662,7 +12666,7 @@ function dvBubbles() {
   const box = $('#dvBubbles');
   box.innerHTML = '';
   if (reduceMotion) return;
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 10; i++) {
     const b = el('span');
     const size = 6 + Math.random() * 16;
     b.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:-' + Math.random() * 14 + 's';
@@ -12675,7 +12679,7 @@ function dvPlunge() {
   if (reduceMotion) return;
   const o = el('div', 'dv-plunge');
   o.innerHTML = '<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 V6 Q12 0 25 6 T50 6 T75 6 T100 6 V12 Z"/></svg><i></i>';
-  for (let k = 0; k < 20; k++) {
+  for (let k = 0; k < 10; k++) {
     const b = el('span'), size = 6 + Math.random() * 18;
     b.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + Math.random() * 0.5 + 's';
     o.appendChild(b);
@@ -12700,12 +12704,31 @@ function dvCameo(fx, rank) {
 // bubbles rushing upward when the dive ends
 function dvAscend() {
   if (reduceMotion) return;
-  for (let k = 0; k < 34; k++) {
+  for (let k = 0; k < 16; k++) {
     const b = el('span', 'dv-asc'), size = 6 + Math.random() * 20;
     b.style.cssText = 'left:' + Math.random() * 92 + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + Math.random() * 0.9 + 's;animation-duration:' + (1.4 + Math.random() * 1.2) + 's';
     dvMain.appendChild(b);
     setTimeout(() => b.remove(), 3200);
   }
+}
+
+// on slow phones the busy scenery is switched off so the game stays smooth
+function dvPerf() {
+  if (reduceMotion) return;
+  dvMain.classList.toggle('lite', !!store.get('dv-lite', false));
+  setTimeout(() => {
+    if (activeApp !== 'dive' || document.hidden) return;
+    let frames = 0;
+    const t0 = performance.now();
+    const step = now => {
+      frames++;
+      if (now - t0 < 1500) { requestAnimationFrame(step); return; }
+      const fps = (frames * 1000) / (now - t0);
+      if (fps < 42) { store.set('dv-lite', true); dvMain.classList.add('lite'); }
+      else if (fps > 56) { store.set('dv-lite', false); dvMain.classList.remove('lite'); }
+    };
+    requestAnimationFrame(step);
+  }, 2400);
 }
 
 function dvLootView() {
@@ -12728,6 +12751,7 @@ function dvLootView() {
 
 function dvIntro(msg) {
   dvClearTimer();
+  dvMain.classList.remove('still');
   dvStage.classList.remove('sink');
   dvReveal.classList.add('hidden');
   dvM = 0; dvMeter(0);
@@ -12767,7 +12791,7 @@ function dvIntro(msg) {
   }
 }
 
-async function dvStart() {
+async function dvStartInner() {
   if (dvBusy) return;
   if (!me || !me.token) { dvIntro('Pick a name on the leaderboard first, then come back.'); return; }
   dvBusy = true;
@@ -12790,9 +12814,18 @@ async function dvStart() {
   if (!dvQueue.length) { dvIntro('You answered every question for now. Check back soon for more.'); return; }
   dvShow();
 }
+async function dvStart() {
+  try {
+    await dvStartInner();
+  } catch (e) {
+    dvBusy = false;
+    dvIntro('Something went wrong (' + (e && e.message ? e.message : 'error') + '). Tap Dive in to try again.');
+  }
+}
 
 function dvShow() {
   dvClearTimer();
+  dvMain.classList.remove('still');
   dvStage.classList.remove('sink');
   dvReveal.classList.add('hidden');
   if (dvIdx >= dvQueue.length) { dvFinish(); return; }
@@ -12981,8 +13014,8 @@ function dvResult(rank, shown, used, span) {
   dvReveal.classList.toggle('big', rank >= 4);
   const fx = el('div', 'dv-r-fx');
   fx.append(el('i', 'flash'), el('i', 'rays'), el('i', 'wave'));
-  for (let i = 0; i < 14; i++) {
-    const sp = el('i', 'spark'), a = (i / 14) * Math.PI * 2, r = 110 + Math.random() * 120;
+  for (let i = 0; i < 10; i++) {
+    const sp = el('i', 'spark'), a = (i / 10) * Math.PI * 2, r = 110 + Math.random() * 120;
     sp.style.cssText = '--sx:' + Math.cos(a) * r + 'px;--sy:' + Math.sin(a) * r + 'px;animation-delay:' + Math.random() * 0.15 + 's';
     fx.appendChild(sp);
   }
@@ -12997,6 +13030,7 @@ function dvResult(rank, shown, used, span) {
     notes.length ? el('div', 'dv-r-streak', notes.join(' · ')) : el('i'),
     el('div', 'dv-r-tap', rank ? 'Rank 1 is the most common answer, rank 5 is the rarest' : 'It will get a rank once it is reviewed. No points this time. Tap to continue')
   );
+  dvMain.classList.add('still');
   dvReveal.classList.remove('hidden');
   dvReveal.style.animation = 'none'; void dvReveal.offsetWidth; dvReveal.style.animation = '';
   setTimeout(() => { dvMeter(dvM, true); dvBurst(8 + gain / 6, color); dvSurge(gain); }, 350);
@@ -13012,7 +13046,7 @@ function dvResult(rank, shown, used, span) {
     requestAnimationFrame(run);
   }
   if (rank >= 4 && !reduceMotion) {
-    for (let i = 0; i < (rank === 5 ? 34 : 14); i++) {
+    for (let i = 0; i < (rank === 5 ? 18 : 8); i++) {
       const pe = el('i', 'pearl');
       pe.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + (5 + Math.random() * 9) + 'px;height:' + (5 + Math.random() * 9) + 'px;animation-delay:' + (0.3 + Math.random() * 1.4) + 's;animation-duration:' + (1.6 + Math.random() * 1.4) + 's';
       fx.appendChild(pe);
@@ -13029,6 +13063,7 @@ function dvResult(rank, shown, used, span) {
 
 function dvFinish() {
   dvClearTimer();
+  dvMain.classList.remove('still');
   dvStage.classList.remove('sink');
   dvStage.innerHTML = '';
   const got = dvRound.filter(Boolean);
@@ -13100,6 +13135,7 @@ function enterDive() {
   }
   if (!dvQueue.length || dvIdx >= dvQueue.length) dvIntro();
   dvPlunge();
+  dvPerf();
 }
 
 function initDive() {
