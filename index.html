@@ -1999,6 +1999,7 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-main.still .dv-life *, .dv-main.still .dv-bubbles *, .dv-main.still .dv-kelp *, .dv-main.still .dv-beam, .dv-main.still .dv-caustics, .dv-main.still .dv-rays { animation-play-state: paused !important; }
 .dv-main.lite .dv-life, .dv-main.lite .dv-caustics, .dv-main.lite .dv-beam, .dv-main.lite .dv-rays, .dv-main.lite .dv-qcard::before { display: none; }
 .dv-main.lite .dv-qcard { box-shadow: inset 0 0 0 2px var(--zc, #7fe3ff), 0 10px 24px rgba(0, 0, 0, 0.35); }
+.dv-err { color: #fff; background: rgba(255, 60, 90, 0.35); border: 1.5px solid rgba(255, 120, 140, 0.8); padding: 8px 12px; border-radius: 12px; }
 .dv-aids { display: flex; gap: 8px; justify-content: center; }
 .dv-aid { border: 0; padding: 7px 12px; border-radius: 99px; font-weight: 700; font-size: 0.78rem; color: #fff; background: rgba(255, 255, 255, 0.16); cursor: pointer; }
 .dv-aid:disabled { opacity: 0.35; cursor: default; }
@@ -2010,10 +2011,6 @@ h1.tr-h1 { font-size: 1.6rem; }
 .dv-prog-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); margin: 8px 0 6px; overflow: hidden; }
 .dv-prog-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #6cd4ff, #9a63ff); }
 .dv-prog-s { font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); }
-.dv-lens { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.dv-lens button { white-space: nowrap; }
-.dv-lens button { border: 0; padding: 8px 12px; border-radius: 99px; font-weight: 700; font-size: 0.82rem; color: #fff; background: rgba(255, 255, 255, 0.16); cursor: pointer; }
-.dv-lens button.on { background: #fff; color: #06284d; }
 .dv-newbest { font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; padding: 5px 12px; border-radius: 99px; background: linear-gradient(90deg, #ff4d8d, #9a63ff); animation: dvPop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s backwards; }
 .dv-recap { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 320px; display: grid; gap: 6px; text-align: left; }
 .dv-recap li { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 10px; padding: 7px 10px; border-radius: 12px; background: rgba(0, 20, 50, 0.4); border-left: 4px solid var(--rc); }
@@ -4380,8 +4377,8 @@ h1.hub-title { letter-spacing: 0.01em; }
     <ul>
       <li>Each question counts once you give an answer that has a rank. If your answer is brand new (uncharted), you get no points, but your timer starts over so you can try again.</li>
       <li>After each answer you see its rank, from 1 (most common) to 5 (rarest), and the depth meter on the right drops. Rarer answers dive deeper.</li>
-      <li>Once per round you can add 10 seconds or swap a question. Rare answers in a row (x1.25, x1.5, x2), quick answers (+10 m) and Blitz mode (+50%) all add depth. Your first dive each day gives a bonus that grows with your day streak.</li>
-      <li>Pick Quick, Dive or Long on the start screen. Rare answers in a row build a streak. Rank 4 and 5 answers go in your Treasure.</li>
+      <li>Once per round you can add 10 seconds or swap a question. Rare answers in a row (x1.25, x1.5, x2), and quick answers (+10 m) all add depth. Your first dive each day gives a bonus that grows with your day streak.</li>
+      <li>Rare answers in a row build a streak. Rank 4 and 5 answers go in your Treasure.</li>
       <li>You will not see what other players typed.</li>
       <li>Your answers help decide which answers count as common and which are rare, so the full game can be built from them.</li>
     </ul>
@@ -12486,15 +12483,12 @@ const DV_SCALE = 700;
 const DV_RANKS = ['', 'Shallow', 'Reef', 'Open water', 'Deep', 'Trench'];
 const DV_COLORS = ['#ffffff', '#7fe3ff', '#4fc3ff', '#5b8cff', '#9a63ff', '#e24bff'];
 let dvQueue = [], dvIdx = 0, dvTimer = null, dvEnd = 0, dvBusy = false, dvRound = [], dvM = 0, dvStreak = 0, dvBest = 0;
-const DV_LENS = [5, 7, 12];
+const DV_COUNT = 7;
 const DV_TITLES = [[0, 'Beginner'], [300, 'Snorkeler'], [1000, 'Diver'], [2500, 'Deep Diver'], [5000, 'Abyss Walker'], [10000, 'Trench Legend']];
-const dvBlitz = () => !!store.get('dv-blitz', false);
-const dvSecs = () => (dvBlitz() ? 12 : DV_SECONDS);
 let dvAids = { time: 1, swap: 1 }, dvSpare = [];
 const dvToday = (off = 0) => { const d = new Date(Date.now() - off * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dvDaily = () => Object.assign({ d: '', s: 0 }, store.get('dv-daily', {}));
 const dvMult = k => (k >= 4 ? 2 : k >= 3 ? 1.5 : k >= 2 ? 1.25 : 1);
-const dvLen = () => (DV_LENS.includes(Number(store.get('dv-len', 7))) ? Number(store.get('dv-len', 7)) : 7);
 const dvStats = () => Object.assign({ rounds: 0, best: 0, pearls: 0, gems: 0, streak: 0 }, store.get('dv-stats', {}));
 const dvLoot = () => { const l = store.get('dv-loot', []); return Array.isArray(l) ? l : []; };
 function dvTitleFor(m) {
@@ -12749,16 +12743,15 @@ function dvLootView() {
   dvStage.appendChild(back);
 }
 
-function dvIntro(msg) {
+function dvIntro(msg, bad) {
   dvClearTimer();
   dvMain.classList.remove('still');
   dvStage.classList.remove('sink');
   dvReveal.classList.add('hidden');
   dvM = 0; dvMeter(0);
   dvStage.innerHTML = '<div class="dv-logo"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5c3.5 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.4 6-11z"/><path fill="#6cd4ff" d="M12 6c2.4 3.3 4 5.6 4 7.6a4 4 0 0 1-8 0C8 11.6 9.6 9.3 12 6z"/></svg></div>';
-  const n = dvLen();
   dvStage.append(dvLetters('Ready to dive?'),
-    el('div', 'dv-sub', msg || n + ' questions. The rarer your answer, the deeper you go.'));
+    el('div', bad ? 'dv-sub dv-err' : 'dv-sub', msg || DV_COUNT + ' questions. The rarer your answer, the deeper you go.'));
   const total = dvDepthM(), tt = dvTitleFor(total), st = dvStats();
   const card = el('div', 'dv-prog');
   card.append(el('div', 'dv-prog-t', tt.name));
@@ -12766,23 +12759,11 @@ function dvIntro(msg) {
   card.append(bar, el('div', 'dv-prog-s', tt.next ? tt.left + ' m to ' + tt.next : 'Deepest title reached'));
   if (st.rounds) card.append(el('div', 'dv-prog-s', 'Best round ' + st.best + ' m · ' + st.pearls + ' pearls · ' + st.gems + ' gems'));
   dvStage.appendChild(card);
-  const lens = el('div', 'dv-lens');
-  DV_LENS.forEach(k => {
-    const b = el('button', k === n ? 'on' : '', k === 5 ? 'Quick 5' : k === 7 ? 'Dive 7' : 'Long 12');
-    b.type = 'button';
-    b.addEventListener('click', () => { store.set('dv-len', k); dvIntro(msg); });
-    lens.appendChild(b);
-  });
-  const bl = el('button', dvBlitz() ? 'on' : '', 'Blitz 12 s');
-  bl.type = 'button';
-  bl.addEventListener('click', () => { store.set('dv-blitz', !dvBlitz()); dvIntro(msg); });
-  lens.appendChild(bl);
-  dvStage.appendChild(lens);
-  if (dvBlitz()) dvStage.appendChild(el('div', 'dv-sub', 'Blitz: 12 seconds a question, +50% depth.'));
   const dd = dvDaily();
   dvStage.appendChild(el('div', 'dv-sub', dd.d === dvToday() ? 'Day streak ' + dd.s + '. Daily bonus collected.' : 'Daily bonus waiting after your first dive today' + (dd.s && dd.d === dvToday(1) ? '. Day streak ' + dd.s : '.')));
   const go = el('button', 'btn btn-main dv-go', 'Dive in');
-  go.addEventListener('click', dvStart);
+  go.type = 'button';
+  go.addEventListener('click', dvBegin);
   dvStage.appendChild(go);
   if (dvLoot().length) {
     const tr = el('button', 'btn btn-ghost', 'Treasure (' + dvLoot().length + ')');
@@ -12791,36 +12772,38 @@ function dvIntro(msg) {
   }
 }
 
-async function dvStartInner() {
-  if (dvBusy) return;
-  if (!me || !me.token) { dvIntro('Pick a name on the leaderboard first, then come back.'); return; }
-  dvBusy = true;
+// Start a dive: get questions from the server, then show the first one.
+let dvLoading = false;
+
+function dvLoadFailed(text) {
+  dvLoading = false;
+  dvIntro(text, true);
+}
+
+function dvBegin() {
+  if (dvLoading) return;
+  if (!me || !me.token) { dvIntro('Pick a name on the leaderboard first, then come back.', true); return; }
+  dvLoading = true;
   dvStage.innerHTML = '';
   dvStage.appendChild(el('div', 'dv-sub', 'Finding questions...'));
-  // ask for extra questions so the ones skipped before can be left out
-  const res = await rpc('dive_next', { p_token: me.token, p_count: 20 });
-  dvBusy = false;
-  if (!res.ok) { dvIntro("Can't reach the server right now. Try again in a moment."); return; }
-  const got = Array.isArray(res.data) ? res.data : [];
-  const skipped = store.get('dv-skipped', []);
-  const fresh = got.filter(q => !skipped.includes(q.id));
-  // if skipping has left too few, let the skipped ones come back
-  let pool = fresh;
-  if (fresh.length < dvLen()) { store.set('dv-skipped', []); pool = fresh.concat(got.filter(q => !fresh.includes(q))); }
-  dvQueue = pool.slice(0, dvLen());
-  dvSpare = pool.slice(dvLen());
-  dvAids = { time: 1, swap: 1 };
-  dvIdx = 0; dvRound = []; dvM = 0; dvStreak = 0; dvBest = 0; dvMeter(0);
-  if (!dvQueue.length) { dvIntro('You answered every question for now. Check back soon for more.'); return; }
-  dvShow();
-}
-async function dvStart() {
-  try {
-    await dvStartInner();
-  } catch (e) {
-    dvBusy = false;
-    dvIntro('Something went wrong (' + (e && e.message ? e.message : 'error') + '). Tap Dive in to try again.');
-  }
+  // never wait forever on a slow connection
+  const slow = new Promise(resolve => setTimeout(() => resolve({ ok: false, error: 'too slow' }), 12000));
+  Promise.race([rpc('dive_next', { p_token: me.token, p_count: 20 }), slow]).then(res => {
+    if (!res.ok) { dvLoadFailed("Can't load questions (" + (res.error || 'no reply') + '). Tap Dive in to try again.'); return; }
+    const got = Array.isArray(res.data) ? res.data : [];
+    // questions skipped last time go to the back of the line
+    const skipped = store.get('dv-skipped', []);
+    const fresh = got.filter(q => !skipped.includes(q.id));
+    const pool = fresh.concat(got.filter(q => skipped.includes(q.id)));
+    if (!pool.length) { dvLoadFailed('No new questions right now. You may have answered them all. Check back soon!'); return; }
+    dvQueue = pool.slice(0, DV_COUNT);
+    dvSpare = pool.slice(DV_COUNT);
+    dvAids = { time: 1, swap: 1 };
+    dvIdx = 0; dvRound = []; dvM = 0; dvStreak = 0; dvBest = 0;
+    dvMeter(0);
+    dvLoading = false;
+    dvShow();
+  }).catch(e => dvLoadFailed('Something went wrong: ' + (e && e.message ? e.message : 'error') + '. Tap Dive in to try again.'));
 }
 
 function dvShow() {
@@ -12830,7 +12813,7 @@ function dvShow() {
   dvReveal.classList.add('hidden');
   if (dvIdx >= dvQueue.length) { dvFinish(); return; }
   const q = dvQueue[dvIdx];
-  let span = dvSecs() * 1000;
+  let span = DV_SECONDS * 1000;
   dvStage.innerHTML = '';
   const count = el('div', 'dv-count', 'Question ' + (dvIdx + 1) + ' of ' + dvQueue.length);
   const bar = el('div', 'dv-bar'); const fill = el('i'); bar.appendChild(fill);
@@ -12843,7 +12826,7 @@ function dvShow() {
   });
   prompt.appendChild(words);
   const ring = el('div', 'dv-ring');
-  ring.innerHTML = '<svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15"/></svg><b>' + dvSecs() + '</b>';
+  ring.innerHTML = '<svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15"/></svg><b>' + DV_SECONDS + '</b>';
   const ringFg = ring.querySelector('.fg'), ringNum = ring.querySelector('b');
   count.appendChild(ring);
   if (dvStreak >= 2) { const st = el('span', 'dv-streak', 'Streak x' + dvStreak); count.appendChild(st); }
@@ -12997,7 +12980,6 @@ function dvResult(rank, shown, used, span) {
   const notes = [];
   let gain = rank ? DV_GAIN[rank] : DV_UNKNOWN;
   if (rank && dvMult(dvStreak) > 1) { gain *= dvMult(dvStreak); notes.push('streak x' + dvMult(dvStreak)); }
-  if (rank && dvBlitz()) { gain *= 1.5; notes.push('blitz x1.5'); }
   gain = Math.round(gain);
   if (rank && used <= span * 0.3) { gain += 10; notes.push('quick +10'); }
   dvRound.push({ rank, gain, ans: shown, q: q ? q.prompt : '' });
@@ -13112,7 +13094,7 @@ function dvFinish() {
   });
   if (rows.children.length) dvStage.appendChild(rows);
   const again = el('button', 'btn btn-main dv-go', 'Dive again');
-  again.addEventListener('click', dvStart);
+  again.addEventListener('click', dvBegin);
   const home = el('button', 'btn btn-ghost', 'Back');
   home.addEventListener('click', () => dvIntro());
   dvStage.append(again, home);
@@ -13133,7 +13115,7 @@ function enterDive() {
     store.set('dv-seen-help', true);
     setTimeout(() => { if (activeApp === 'dive') openModal(dvHelpModal); }, 450);
   }
-  if (!dvQueue.length || dvIdx >= dvQueue.length) dvIntro();
+  if (!dvLoading && (!dvQueue.length || dvIdx >= dvQueue.length)) dvIntro();
   dvPlunge();
   dvPerf();
 }
